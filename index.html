@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elveero Work Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday trade: raw, exact, confident, like a good workshop
+   IDEA a workshop drawing sheet: each project is a sheet with a title block, photos as the plates
+   PICTURE the real Keystone conference room, full width, framed like a sheet with its title block
+   COLOUR birch-ply field, white paper, near-black ink, ply-edge brown, safety orange accent
+   TYPE Archivo wide 800 for display, Archivo for text
+   LAYOUT title across top, photo sheet full width; each room a row of text beside its photo set; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13100c);--ink:light-dark(#1b1712,#f2ece3);--mute:light-dark(#6a6158,#a89c8f);--ply:light-dark(#ecd09f,#33281a);--edge:light-dark(#b97a33,#d39a52);--acc:light-dark(#d93d17,#ff6a3d);--paper:light-dark(#fffdf9,#1b1712);--line:light-dark(#e4dccf,#3a3128);--card:light-dark(#fbf8f3,#1a1611)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,56px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:24px}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:14px max(5vw,16px);background:var(--ply)}
+.logo{display:block;margin-right:auto;line-height:0}
+.logo img{height:38px;width:auto}
+.flogo{height:44px;width:auto;margin-bottom:18px}
+:root[data-theme=dark] .logo img{filter:invert(1) hue-rotate(180deg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo img{filter:invert(1) hue-rotate(180deg)}}
+.flogo{filter:invert(1) hue-rotate(180deg)}
+:root[data-theme=dark] .flogo{filter:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .flogo{filter:none}}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav .links a{text-decoration:none;font-weight:600;padding:8px 0}
+nav .links a:hover{color:var(--acc)}
+.hero{background:var(--ply);padding-top:clamp(18px,3vw,40px)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:28px}
+.top p{font-size:17px;max-width:46ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:4px;font:600 15px Archivo,sans-serif;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.o{background:transparent;color:var(--ink)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sheet{background:var(--paper);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--edge)}
+.cover{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;cursor:zoom-in}
+.tblock{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));border-top:2px solid var(--ink)}
+.tblock div{padding:9px 14px;border-right:1px solid var(--line);font-size:15px;font-weight:600}
+.tblock b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.ph .note,.note{font-size:13px;color:var(--mute);margin-top:12px}
+.whead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.jump button{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true],.jump button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px}
+.card{display:block;text-decoration:none;border:2px solid var(--ink);background:var(--card);transition:transform .2s,box-shadow .2s}
+.card[hidden]{display:none}
+.card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--edge)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 60%;border-bottom:2px solid var(--ink)}
+.card .cb{padding:12px 14px 14px}
+.card h3{font-size:20px;margin:8px 0 4px}
+.card p{font-size:14px;color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:3px;background:var(--ply)}
+.tag.k{background:var(--ink);color:var(--bg)}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;margin-bottom:10px}
+.back:hover{color:var(--acc)}
+.ph{padding-bottom:22px;border-bottom:2px solid var(--ink);margin-bottom:22px}
+.ph h2{margin:12px 0 10px}
+.ph p{font-size:17px;max-width:62ch}
+.rs{font-size:15px;color:var(--mute);margin:-4px 0 14px;min-height:1.5em}
+.rs b{color:var(--ink)}
+.ph .note,.note{font-size:13px;color:var(--mute);margin-top:10px}
+.jump{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.jump button{flex:none}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px}
+.pg button{padding:0;border:2px solid var(--ink);background:var(--paper);cursor:zoom-in;overflow:hidden;position:relative;aspect-ratio:4/3}
+.pg button img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.pg button:hover img{transform:scale(1.04)}
+.pg.tall button{aspect-ratio:3/4}
+.pg button span{position:absolute;left:6px;bottom:6px;font-size:13px;font-weight:600;background:var(--paper);color:var(--ink);padding:2px 8px;border-radius:3px}
+.share{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.share .btn{min-height:40px;font-size:14px;padding:0 14px}
+.route{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:28px;position:relative}
+.route::before{content:"";position:absolute;left:8px;right:8px;top:9px;height:3px;background:var(--edge)}
+.st{position:relative;padding-top:34px}
+.st::before{content:"";position:absolute;top:0;left:0;width:21px;height:21px;border-radius:50%;background:var(--bg);border:4px solid var(--ink)}
+.st.k::before{background:var(--acc);border-color:var(--acc)}
+.st b{display:block;font-size:17px;font-stretch:112%;margin-bottom:4px}
+.st p{font-size:15px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:26px}
+.box{border:2px solid var(--ink);padding:22px 24px;background:var(--card)}
+.box ul{margin:10px 0 0;padding-left:20px}
+.box li{margin:6px 0}
+.fac{background:var(--ply)}
+.fac .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.fac p{font-size:17px;margin-top:14px;max-width:46ch}
+.fac svg{width:100%;height:auto;display:block}
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:24px}
+footer p{margin-top:8px;opacity:.85}
+footer .btn{background:var(--acc);border-color:var(--acc);color:#fff;margin-top:16px}
+.fine{margin-top:28px;font-size:13px;opacity:.7}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,8,6,.94);display:none;flex-direction:column;color:#fff}
+.lb.on{display:flex}
+.lb .bar{display:flex;align-items:center;gap:12px;padding:10px 16px;font-size:15px}
+.lb .bar span{margin-right:auto}
+.lb .stagebox{flex:1;display:flex;align-items:center;justify-content:center;padding:0 8px 16px;touch-action:pan-y;min-height:0}
+.lb img,.lb video{max-height:100%;max-width:100%;object-fit:contain;user-select:none}
+.lb video[hidden],.lb img[hidden]{display:none}
+.pg button i{position:absolute;top:50%;left:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(20,16,12,.7);box-shadow:0 0 0 3px rgba(255,255,255,.85)}
+.pg button i::after{content:"";position:absolute;left:22px;top:17px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #fff}
+.lb button{min-width:44px;min-height:44px;border-radius:22px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:600 15px Archivo,sans-serif;cursor:pointer;padding:0 14px}
+@media(max-width:900px){.route{grid-template-columns:repeat(3,minmax(0,1fr))}.route::before{display:none}}
+@media(max-width:760px){.top,.ph,.two,.fac .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}.cover{aspect-ratio:4/3}}
+@media(max-width:600px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}.pg.tall button{aspect-ratio:3/4}
+.pg button span{display:none}.route{grid-template-columns:minmax(0,1fr);gap:14px;border-left:3px solid var(--edge);margin-left:9px;padding-left:22px}.st{padding-top:0}.st::before{left:-35px}}
+@media(prefers-reduced-motion:reduce){.pg button img,.card{transition:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top"><img src="img/elveero-logo.png" alt="Elveero by Namoh"></a>
+  <div class="links"><a href="#work">Projects</a><a href="#process">Process</a><a href="#designers">For designers</a><a href="#factory">Factory</a><a href="#contact">Contact</a></div>
+</nav>
+
+<div id="home">
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div class="top">
+      <h1>Elveero work portfolio</h1>
+      <div>
+        <p>Modular furniture made in our own factory in Wadki, Pune, for homes, offices and restaurants.</p>
+        <div class="btns"><a class="btn" href="#work">See projects</a><a class="btn o" href="#designers">For architects and designers</a></div>
+      </div>
+    </div>
+    <div class="sheet">
+      <a href="#keystone"><img class="cover" src="img/keystone-conf-1.jpg" alt="Keystone office conference room"></a>
+      <div class="tblock">
+        <div><b>Featured project</b>Keystone office</div>
+        <div><b>Type</b>Commercial office</div>
+        <div><b>Spaces</b><span id="nRooms"></span></div>
+        <div><b>Photos</b><span id="nPhotos"></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="work"><div class="wrap">
+  <div class="whead"><h2>Projects</h2><div class="chips" id="chips"></div></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" id="process" style="border-top:2px solid var(--ink)">
+  <div class="wrap">
+    <h2>How every project runs</h2>
+    <div class="route">
+      <div class="st"><b>Site measure</b><p>Our team measures on site, including beams, pipes and switch points.</p></div>
+      <div class="st"><b>2D drawing and cutlist</b><p>Every panel sized before a single sheet is cut.</p></div>
+      <div class="st k"><b>Your sign-off</b><p>Nothing is cut until you or your designer approve the drawing.</p></div>
+      <div class="st"><b>Cutting</b><p>Panels cut to the approved cutlist in our Wadki factory.</p></div>
+      <div class="st"><b>Edge banding and dry fit</b><p>Edges sealed and units checked before they leave.</p></div>
+      <div class="st"><b>Install and handover</b><p>Fitted on site, aligned and cleaned.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="designers" style="border-top:2px solid var(--ink)">
+  <div class="wrap">
+    <h2>For architects and interior designers</h2>
+    <div class="two">
+      <div class="box"><h3>Send us</h3><ul><li>Your drawing in any form: CAD, PDF or a marked-up photo</li><li>Finish codes from any laminate or acrylic brand</li><li>Site address and handover date</li></ul></div>
+      <div class="box"><h3>You get back</h3><ul><li>Our shop drawing and cutlist to check against your design</li><li>Finish samples before production</li><li>One contact person from drawing to handover</li><li>A factory visit whenever you want to see your job in production</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band fac" id="factory">
+  <div class="wrap">
+    <div>
+      <h2>Made in Wadki, Pune</h2>
+      <p>Cutting, edge banding and assembly happen under one roof at Uruli Devachi, opposite Wadki Timber Market, run by Namoh Door Industries. You deal with the people who make your furniture, not a middleman.</p>
+      <div class="btns"><a class="btn" href="#contact">Book a factory visit</a></div>
+    </div>
+    <svg viewBox="0 0 520 300" aria-hidden="true"><g id="stack"></g></svg>
+  </div>
+</section>
+
+</div>
+<section class="band" id="pview" hidden></section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div><img class="flogo" src="img/elveero-logo.png" alt="Elveero by Namoh"><h2>Start a project</h2><p>Send your drawing or site photos on WhatsApp. We reply with sizes, materials and a quote.</p><a class="btn" href="https://wa.me/917972002000">WhatsApp us</a></div>
+    <div><h3>Contact</h3><p><a href="tel:+917972002000">+91 79720 02000</a></p><p><a href="mailto:elveeronfi@gmail.com">elveeronfi@gmail.com</a></p></div>
+    <div><h3>Factory</h3><p>Sr No 168/4, Uruli Devachi, next to Sakal Press, behind Laxman Vajan Kata, opp. Wadki Timber Market, Pune-Saswad Road, Pune 412308</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Wadki+Timber+Market+Pune+Saswad+Road+Uruli+Devachi">Open in Google Maps</a></p><p>Elveero by Namoh Door Industries</p></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="bar"><span id="lbCap"></span><button id="lbPrev" aria-label="Previous photo">Prev</button><button id="lbNext" aria-label="Next photo">Next</button><button id="lbClose" aria-label="Close">Close</button></div>
+  <div class="stagebox" id="lbStage"><img id="lbImg" alt=""><video id="lbVid" muted loop playsinline controls hidden></video></div>
+</div>
+
+<script>
+{
+const PROJECTS=[{
+ id:'keystone',name:'Keystone office',client:'Keystone, QS Unlimited',type:'Commercial',kind:'Office interior',
+ intro:'Furniture and panelling across a full office floor: conference room, MD cabin, open workstations and reception.',
+ note:'This scope is written from the photos. Check and correct it before sharing.',
+ rooms:[
+  {id:'conference',name:'Conference room',items:['Modular conference table with cable boxes','Full-height wall panelling','Lit display shelving niche'],photos:[['conf-1','Conference room with wall panelling and display niche'],['conf-2','Conference table and panelled back wall']]},
+  {id:'cabin',name:'MD cabin',items:['Full-height storage wall with flush shutters','Open display shelves with LED profiles','Low drawer unit under the shelves'],photos:[['cabin-1','MD cabin with storage wall and lit shelves'],['cabin-2','MD cabin storage wall, straight view']]},
+  {id:'workstations',name:'Open workstations',items:['Linear workstations with desk screens','Planter units with storage, used as partitions','Wire management along every desk run'],photos:[['work-1','Rows of workstations by the window'],['work-2','Workstations with planter partitions'],['work-3','Workstation runs across the floor']]},
+  {id:'reception',name:'Reception',items:['Reception desk in woodgrain with lit base','Fluted wall panelling','Entry lounge wall'],photos:[['recep-2','Entry lounge with Keystone logo wall'],['recep-1','Reception desk with lit base and fluted panels']]}
+ ]},
+ {id:'vj',name:'VJ Indilife, Wakad',client:'VJ Indilife',type:'Commercial',kind:'Office and clubhouse',tall:true,
+ intro:'Woodgrain furniture with black steel frames across a full building in Wakad: offices, workstations, a games room, a treatment room and a lounge with bar.',
+ note:'This scope is written from the photos. Check and correct it before sharing.',
+ rooms:[
+  {id:'conference',name:'Conference room',items:['Conference table with black steel trapezium legs','Woodgrain top with matched edge band'],photos:[['conf-1','Conference table with TV wall behind'],['conf-2','Conference table from the glass side'],['conf-3','Close-up of table top edge and steel leg']]},
+  {id:'discussion',name:'Discussion cabins',items:['Round meeting tables, 4 seats each','Woodgrain tops on black steel bases'],photos:[['disc-1','Round discussion table with four chairs'],['disc-2','Discussion cabin with glass partition'],['disc-3','Close-up of round table top']]},
+  {id:'reception',name:'Reception desk',items:['Woodgrain reception desk with charcoal front panel','Raised counter with work surface behind'],photos:[['recep-1','Reception desk from the front corner'],['recep-2','Reception desk from the staff side'],['recep-3','Detail of desk edge and inner shelf']]},
+  {id:'storage',name:'Storage',items:['Low storage unit with open boxes and shutters','Black edge frame to match the tables'],photos:[['store-1','Storage unit with shutters open']]},
+  {id:'cabin',name:'Cabin desk',items:['Desk with black steel loop legs','Modesty panel under the top'],photos:[['cabin-1','Cabin desk with TV wall'],['cabin-2','Cabin desk from the side'],['cabin-3','Close-up of desk top and steel leg']]},
+  {id:'workstations',name:'Workstations',items:['Row of cubicle workstations with partitions','Cable grommets and power points at each desk'],photos:[['work-1','Row of cubicle workstations'],['work-2','Workstation partition with power point'],['work-3','Cable grommet in desk top']]},
+  {id:'games',name:'Games room',items:['Round tables on black steel bases','Steel-frame shelf units with closed storage'],photos:[['games-1','Round table by the window in the games room'],['games-2','Steel-frame shelf unit with cabinet'],['games-3','Games room overview']]},
+  {id:'reception2',name:'Reception, brick wall room',items:['Reception counter with charcoal front panel','Tall storage unit with open shelves and drawers','Handle-less shutters with groove profile'],photos:[['brick-1','Reception desk with tall storage behind'],['brick-2','Reception counter from the front corner'],['brick-3','Tall storage unit with open shelves'],['brick-4','Groove handle detail on shutters']]},
+  {id:'treatment',name:'Treatment room',items:['Treatment bed with storage base','Full-height wall unit with open shelves'],photos:[['treat-1','Treatment bed unit in woodgrain'],['treat-2','Wall storage unit with open shelves']]},
+  {id:'lounge',name:'Lounge and bar',items:['Round coffee tables on black steel bases','Bar counter in woodgrain'],photos:[['lounge-1','Lounge with coffee tables'],['lounge-2','Round coffee table close-up'],['lounge-3','Bar counter with stools']]}
+ ]},
+ {id:'krpr',name:'KRPR & Associates office',client:'KRPR & Associates',type:'Commercial',kind:'Office furniture',
+ intro:'Furniture for a chartered accountants office: linear workstations, a cabin, a meeting room and display shelving.',
+ note:'This scope is written from the photos. Check and correct it before sharing.',
+ rooms:[
+  {id:'workstations',name:'Workstations',items:['Linear workstations with screens and wire trays','Pedestal drawer units'],photos:[['work-1','Linear workstations by the window'],['work-2','Workstation rows with screens'],['work-3','Workstations along the feature wall'],['work-v','Workstations video','video']]},
+  {id:'walk',name:'Walkthrough',items:['Short video walk through the office'],photos:[['walk','Office walkthrough video','video']]},
+  {id:'cabin',name:'Cabin',items:['Cabin desk with side storage'],photos:[['cabin','Cabin desk with storage']]},
+  {id:'meeting',name:'Meeting room',items:['Meeting table with cable boxes'],photos:[['meet-1','Meeting table with TV wall'],['meet-2','Meeting table from the door'],['meet-v','Meeting room video','video']]},
+  {id:'shelf',name:'Display shelving',items:['Dark woodgrain open shelf unit'],photos:[['shelf','Display shelf unit']]}
+ ]}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ALL=[];
+const img=(p,id,sm)=>`img/${p}-${id}${sm?'-s':''}.jpg`;
+const base=()=>location.href.split('#')[0];
+const photos=p=>p.rooms.flatMap(r=>r.photos.map(ph=>({room:r.name,rid:r.id,src:ph[2]==='video'?`img/${p.id}-${ph[0]}.mp4`:img(p.id,ph[0]),sm:img(p.id,ph[0],1),alt:ph[1],vid:ph[2]==='video'})));
+const nVid=p=>p.rooms.reduce((a,r)=>a+r.photos.filter(x=>x[2]==='video').length,0);
+const nPh=p=>p.rooms.reduce((a,r)=>a+r.photos.length,0);
+document.getElementById('nRooms').textContent=PROJECTS[0].rooms.length;
+document.getElementById('nPhotos').textContent=nPh(PROJECTS[0]);
+
+const grid=document.getElementById('grid');
+grid.innerHTML=PROJECTS.map(p=>`<a class="card" href="#${p.id}" data-type="${esc(p.type)}"><img src="${img(p.id,p.rooms[0].photos[0][0],1)}" alt="${esc(p.name)}" loading="lazy"><div class="cb"><div class="meta"><span class="tag k">${esc(p.type)}</span><span class="tag">${esc(p.kind)}</span></div><h3>${esc(p.name)}</h3><p>${p.rooms.length} spaces, ${nPh(p)-nVid(p)} photos${nVid(p)?`, ${nVid(p)} video${nVid(p)>1?'s':''}`:''}</p></div></a>`).join('');
+const types=[...new Set(PROJECTS.map(p=>p.type))];
+const chips=document.getElementById('chips');
+if(types.length>1){chips.innerHTML=['All',...types].map(t=>`<button aria-pressed="${t==='All'}">${esc(t)}</button>`).join('');
+ chips.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));grid.querySelectorAll('.card').forEach(c=>c.hidden=!(b.textContent==='All'||c.dataset.type===b.textContent))}))}
+
+const home=document.getElementById('home'),pv=document.getElementById('pview');
+function renderProject(p){
+ const all=photos(p);
+ pv.innerHTML=`<div class="wrap"><a class="back" href="#work">&larr; All projects</a>
+ <div class="ph"><div class="meta"><span class="tag k">${esc(p.type)}</span><span class="tag">${esc(p.kind)}</span><span class="tag">${esc(p.client)}</span></div><h2>${esc(p.name)}</h2><p>${esc(p.intro)}</p>
+ <p class="note">${p.note?esc(p.note):''}</p></div>
+ <div class="jump">${['All',...p.rooms.map(r=>r.name)].map((n,i)=>`<button aria-pressed="${i===0}" data-r="${i?esc(p.rooms[i-1].id):''}">${esc(n)}${i?'':` (${all.length})`}</button>`).join('')}</div>
+ <p class="rs" id="rs"></p>
+ <div class="pg${p.tall?' tall':''}" id="pg"></div>
+ <div class="share"><button class="btn o" id="cp">Copy project link</button><a class="btn o" id="wa" href="https://wa.me/?text=${encodeURIComponent(`Elveero project: ${p.name}. ${base()}#${p.id}`)}">Share on WhatsApp</a></div></div>`;
+ const pg=pv.querySelector('#pg');
+ const rs=pv.querySelector('#rs');
+ const fill=rid=>{const r=p.rooms.find(x=>x.id===rid);rs.innerHTML=r?`<b>What we made:</b> ${r.items.map(esc).join('; ')}`:`${p.rooms.length} spaces. Tap one to see what we made there.`;ALL=rid?all.filter(x=>x.rid===rid):all;pg.innerHTML=ALL.map((x,i)=>`<button data-i="${i}" aria-label="Open photo: ${esc(x.alt)}"><img src="${x.sm}" alt="${esc(x.alt)}" loading="lazy">${x.vid?'<i></i>':''}${rid?'':`<span>${esc(x.room)}</span>`}</button>`).join('')};
+ fill('');
+ pv.querySelectorAll('.jump button').forEach(b=>b.addEventListener('click',()=>{pv.querySelectorAll('.jump button').forEach(x=>x.setAttribute('aria-pressed',x===b));fill(b.dataset.r)}));
+ const cp=pv.querySelector('#cp');cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(base()+'#'+p.id);cp.textContent='Link copied'}catch(e){cp.textContent=base()+'#'+p.id}setTimeout(()=>cp.textContent='Copy project link',2500)});
+}
+function route(){
+ const id=location.hash.slice(1),p=PROJECTS.find(x=>x.id===id);
+ if(p){renderProject(p);home.hidden=true;pv.hidden=false;scrollTo(0,0);return}
+ pv.hidden=true;home.hidden=false;const el=id&&document.getElementById(id);if(el)el.scrollIntoView();
+}
+addEventListener('hashchange',route);
+
+const lb=document.getElementById('lb'),li=document.getElementById('lbImg'),cap=document.getElementById('lbCap');let cur=0,last=null;
+const lv=document.getElementById('lbVid');
+const show=i=>{cur=(i+ALL.length)%ALL.length;const a=ALL[cur];if(a.vid){li.hidden=true;li.removeAttribute('src');lv.hidden=false;lv.src=a.src;lv.poster=a.sm;lv.play().catch(()=>{})}else{lv.pause();lv.hidden=true;lv.removeAttribute('src');li.hidden=false;li.src=a.src;li.alt=a.alt}cap.textContent=`${a.room}. ${cur+1} of ${ALL.length}`};
+const open=i=>{last=document.activeElement;show(i);lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('lbClose').focus()};
+const close=()=>{lv.pause();lb.classList.remove('on');document.body.style.overflow='';last&&last.focus()};
+pv.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)open(+b.dataset.i)});
+document.getElementById('lbPrev').onclick=()=>show(cur-1);
+document.getElementById('lbNext').onclick=()=>show(cur+1);
+document.getElementById('lbClose').onclick=close;
+document.getElementById('lbStage').addEventListener('click',e=>{if(e.target.id==='lbStage')close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+let sx=null;const st=document.getElementById('lbStage');
+st.addEventListener('pointerdown',e=>{sx=e.clientX});
+st.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40)show(cur+(d<0?1:-1))});
+
+const stack=document.getElementById('stack');let g='';
+const cols=['#e8cfa0','#efece6','#3b3e44','#8a5a3b','#e8cfa0','#a9573c','#e8cfa0','#c79d6d','#7d8b7a','#e8cfa0'];
+cols.forEach((c,i)=>{const y=250-i*22,x=40+(i%3)*10;g+=`<path d="M${x} ${y}L${x+360} ${y}L${x+420} ${y-40}L${x+60} ${y-40}Z" fill="${c}" stroke="#1b1712" stroke-width="1.5"/><rect x="${x}" y="${y}" width="360" height="18" fill="#d39a52" stroke="#1b1712" stroke-width="1.5"/><path d="M${x+360} ${y}L${x+420} ${y-40}L${x+420} ${y-22}L${x+360} ${y+18}Z" fill="#b97a33" stroke="#1b1712" stroke-width="1.5"/>`});
+stack.innerHTML=`<ellipse cx="270" cy="276" rx="250" ry="14" fill="rgba(0,0,0,.15)"/>`+g;
+
+route();
+}
+</script>
+</body>
+</html>
