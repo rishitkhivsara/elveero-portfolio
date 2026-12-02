@@ -18,7 +18,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
+html{scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
 h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
@@ -29,7 +29,7 @@ p{margin:0}
 a{color:inherit}
 .band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:14px max(5vw,16px);background:var(--ply)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:12px max(5vw,16px);background:var(--ply);position:sticky;top:0;z-index:20;border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
 .logo{display:block;margin-right:auto;line-height:0}
 .logo img{height:38px;width:auto}
 .flogo{height:44px;width:auto;margin-bottom:18px}
@@ -57,7 +57,9 @@ nav .links a:hover{color:var(--acc)}
 .tblock b{display:block;font-size:13px;color:var(--mute);font-weight:500}
 .ph .note,.note{font-size:13px;color:var(--mute);margin-top:12px}
 .whead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips button{flex:none}
+.chips small{font-weight:500;opacity:.7;margin-left:4px}
 .chips button,.jump button{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
 .chips button[aria-pressed=true],.jump button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px}
@@ -89,7 +91,7 @@ nav .links a:hover{color:var(--acc)}
 .pg button span{position:absolute;left:6px;bottom:6px;font-size:13px;font-weight:600;background:var(--paper);color:var(--ink);padding:2px 8px;border-radius:3px}
 .share{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .share .btn{min-height:40px;font-size:14px;padding:0 14px}
-.route{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:28px;position:relative}
+.route{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px;margin-top:28px;position:relative}
 .route::before{content:"";position:absolute;left:8px;right:8px;top:9px;height:3px;background:var(--edge)}
 .st{position:relative;padding-top:34px}
 .st::before{content:"";position:absolute;top:0;left:0;width:21px;height:21px;border-radius:50%;background:var(--bg);border:4px solid var(--ink)}
@@ -119,17 +121,18 @@ footer .btn{background:var(--acc);border-color:var(--acc);color:#fff;margin-top:
 .pg button i{position:absolute;top:50%;left:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(20,16,12,.7);box-shadow:0 0 0 3px rgba(255,255,255,.85)}
 .pg button i::after{content:"";position:absolute;left:22px;top:17px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #fff}
 .lb button{min-width:44px;min-height:44px;border-radius:22px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:600 15px Archivo,sans-serif;cursor:pointer;padding:0 14px}
-@media(max-width:900px){.route{grid-template-columns:repeat(3,minmax(0,1fr))}.route::before{display:none}}
+@media(max-width:900px){.route{grid-template-columns:repeat(4,minmax(0,1fr))}.route::before{display:none}}
 @media(max-width:760px){.top,.ph,.two,.fac .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}.cover{aspect-ratio:4/3}}
 @media(max-width:600px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}.pg.tall button{aspect-ratio:3/4}
 .pg button span{display:none}.route{grid-template-columns:minmax(0,1fr);gap:14px;border-left:3px solid var(--edge);margin-left:9px;padding-left:22px}.st{padding-top:0}.st::before{left:-35px}}
+@media(max-width:600px){nav{flex-wrap:nowrap;gap:14px;padding:8px 16px}.logo img{height:30px}nav .links{flex-wrap:nowrap;overflow-x:auto;gap:16px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}nav .links::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}nav .links{flex:1}nav .links a{white-space:nowrap;font-size:15px;flex:none}.logo{flex:none}h1{font-size:32px}.top p{font-size:16px}.btns .btn{flex:1;justify-content:center}.tblock div{font-size:14px;padding:7px 10px}.whead{margin-bottom:14px}.card h3{font-size:18px}.lb .bar{padding:8px 10px;font-size:14px}.lb .bar button{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){.pg button img,.card{transition:none}}
 </style>
 </head>
 <body>
 <nav>
   <a class="logo" href="#top"><img src="img/elveero-logo.png" alt="Elveero by Namoh"></a>
-  <div class="links"><a href="#work">Projects</a><a href="#process">Process</a><a href="#designers">For designers</a><a href="#factory">Factory</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#residential">Residential</a><a href="#commercial">Commercial</a><a href="#process">Process</a><a href="#designers">For designers</a><a href="#factory">Factory</a><a href="#contact">Contact</a></div>
 </nav>
 
 <div id="home">
@@ -138,8 +141,8 @@ footer .btn{background:var(--acc);border-color:var(--acc);color:#fff;margin-top:
     <div class="top">
       <h1>Elveero work portfolio</h1>
       <div>
-        <p>Modular furniture made in our own factory in Wadki, Pune, for homes, offices and restaurants.</p>
-        <div class="btns"><a class="btn" href="#work">See projects</a><a class="btn o" href="#designers">For architects and designers</a></div>
+        <p>Modular furniture for homes, offices and restaurants, cut, edge banded and assembled in our own factory in Pune.</p>
+        <div class="btns"><a class="btn" href="#residential">Residential work</a><a class="btn o" href="#commercial">Commercial work</a></div>
       </div>
     </div>
     <div class="sheet">
@@ -164,10 +167,11 @@ footer .btn{background:var(--acc);border-color:var(--acc);color:#fff;margin-top:
     <h2>How every project runs</h2>
     <div class="route">
       <div class="st"><b>Site measure</b><p>Our team measures on site, including beams, pipes and switch points.</p></div>
-      <div class="st"><b>2D drawing and cutlist</b><p>Every panel sized before a single sheet is cut.</p></div>
+      <div class="st"><b>2D drawing and cutlist</b><p>Every panel is sized on paper before a single sheet is cut.</p></div>
       <div class="st k"><b>Your sign-off</b><p>Nothing is cut until you or your designer approve the drawing.</p></div>
-      <div class="st"><b>Cutting</b><p>Panels cut to the approved cutlist in our Wadki factory.</p></div>
-      <div class="st"><b>Edge banding and dry fit</b><p>Edges sealed and units checked before they leave.</p></div>
+      <div class="st"><b>Precision cutting</b><p>Panels cut on our machines to the exact sizes on the approved cutlist.</p></div>
+      <div class="st"><b>Edge banding</b><p>Every exposed edge sealed for a clean finish and a longer life.</p></div>
+      <div class="st"><b>Factory assembly</b><p>Units assembled and checked in our factory before they leave.</p></div>
       <div class="st"><b>Install and handover</b><p>Fitted on site, aligned and cleaned.</p></div>
     </div>
   </div>
@@ -186,8 +190,8 @@ footer .btn{background:var(--acc);border-color:var(--acc);color:#fff;margin-top:
 <section class="band fac" id="factory">
   <div class="wrap">
     <div>
-      <h2>Made in Wadki, Pune</h2>
-      <p>Cutting, edge banding and assembly happen under one roof at Uruli Devachi, opposite Wadki Timber Market, run by Namoh Door Industries. You deal with the people who make your furniture, not a middleman.</p>
+      <h2>Made in our own factory</h2>
+      <p>Precision cutting, edge banding and assembly all happen under one roof at Uruli Devachi, opposite Wadki Timber Market, Pune. Every unit is built and checked in our factory before it reaches your site, and you deal directly with the people who make your furniture.</p>
       <div class="btns"><a class="btn" href="#contact">Book a factory visit</a></div>
     </div>
     <svg viewBox="0 0 520 300" aria-hidden="true"><g id="stack"></g></svg>
@@ -201,7 +205,7 @@ footer .btn{background:var(--acc);border-color:var(--acc);color:#fff;margin-top:
   <div class="wrap">
     <div><img class="flogo" src="img/elveero-logo.png" alt="Elveero by Namoh"><h2>Start a project</h2><p>Send your drawing or site photos on WhatsApp. We reply with sizes, materials and a quote.</p><a class="btn" href="https://wa.me/917972002000">WhatsApp us</a></div>
     <div><h3>Contact</h3><p><a href="tel:+917972002000">+91 79720 02000</a></p><p><a href="mailto:elveeronfi@gmail.com">elveeronfi@gmail.com</a></p></div>
-    <div><h3>Factory</h3><p>Sr No 168/4, Uruli Devachi, next to Sakal Press, behind Laxman Vajan Kata, opp. Wadki Timber Market, Pune-Saswad Road, Pune 412308</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Wadki+Timber+Market+Pune+Saswad+Road+Uruli+Devachi">Open in Google Maps</a></p><p>Elveero by Namoh Door Industries</p></div>
+    <div><h3>Factory</h3><p>Sr No 168/4, Uruli Devachi, next to Sakal Press, behind Laxman Vajan Kata, opp. Wadki Timber Market, Pune-Saswad Road, Pune 412308</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Wadki+Timber+Market+Pune+Saswad+Road+Uruli+Devachi">Open in Google Maps</a></p><p>Elveero by Namoh</p></div>
   </div>
 </footer>
 
@@ -259,11 +263,12 @@ document.getElementById('nPhotos').textContent=nPh(PROJECTS[0]);
 
 const grid=document.getElementById('grid');
 grid.innerHTML=PROJECTS.map(p=>`<a class="card" href="#${p.id}" data-type="${esc(p.type)}"><img src="${img(p.id,p.rooms[0].photos[0][0],1)}" alt="${esc(p.name)}" loading="lazy"><div class="cb"><div class="meta"><span class="tag k">${esc(p.type)}</span><span class="tag">${esc(p.kind)}</span></div><h3>${esc(p.name)}</h3><p>${p.rooms.length} spaces, ${nPh(p)-nVid(p)} photos${nVid(p)?`, ${nVid(p)} video${nVid(p)>1?'s':''}`:''}</p></div></a>`).join('');
-const types=[...new Set(PROJECTS.map(p=>p.type))];
+const TYPES=['Residential','Commercial'];
 const chips=document.getElementById('chips');
-if(types.length>1){chips.innerHTML=['All',...types].map(t=>`<button aria-pressed="${t==='All'}">${esc(t)}</button>`).join('');
- chips.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));grid.querySelectorAll('.card').forEach(c=>c.hidden=!(b.textContent==='All'||c.dataset.type===b.textContent))}))}
-
+const count=t=>PROJECTS.filter(p=>t==='All'||p.type===t).length;
+chips.innerHTML=['All',...TYPES].filter(t=>count(t)).map(t=>`<button data-t="${t}" aria-pressed="${t==='All'}">${t}<small>${count(t)}</small></button>`).join('');
+const setFilter=t=>{chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===t));grid.querySelectorAll('.card').forEach(c=>c.hidden=!(t==='All'||c.dataset.type===t))};
+chips.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.t;if(t==='All'){setFilter('All');history.replaceState(null,'','#work')}else location.hash=t.toLowerCase()}));
 const home=document.getElementById('home'),pv=document.getElementById('pview');
 function renderProject(p){
  const all=photos(p);
@@ -284,7 +289,7 @@ function renderProject(p){
 function route(){
  const id=location.hash.slice(1),p=PROJECTS.find(x=>x.id===id);
  if(p){renderProject(p);home.hidden=true;pv.hidden=false;scrollTo(0,0);return}
- pv.hidden=true;home.hidden=false;const el=id&&document.getElementById(id);if(el)el.scrollIntoView();
+ pv.hidden=true;home.hidden=false;const ft=TYPES.find(t=>t.toLowerCase()===id);if(ft){setFilter(count(ft)?ft:'All');document.getElementById('work').scrollIntoView();return}const el=id&&document.getElementById(id);if(el)el.scrollIntoView();
 }
 addEventListener('hashchange',route);
 
