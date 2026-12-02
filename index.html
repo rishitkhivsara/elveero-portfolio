@@ -112,12 +112,21 @@ nav .links a:hover{color:var(--acc)}
 .lg-n{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:14px}
 .lg-n b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:26px;line-height:1.1;white-space:nowrap}
 .lg-n span{font-size:13px;color:var(--mute)}
+.csub{color:var(--mute);margin-top:6px}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px}
+.cg figure{margin:0}
+.cg button{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper);cursor:zoom-in;aspect-ratio:4/5}
+.cg img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.cg button:hover img{transform:scale(1.04)}
+.cg figcaption{font-size:14px;line-height:1.45;margin-top:8px}
+.cg figcaption span{display:block;font-size:13px;color:var(--mute)}
+@media(max-width:600px){.cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cg figcaption{font-size:13px}}
 footer{background:light-dark(#2b2019,#0f0b08);color:#f2ebe1}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:24px}
 footer p{margin-top:8px;opacity:.85}
 footer .btn{background:#c9a27e;border-color:#c9a27e;color:#241c16;margin-top:16px}
 .fine{margin-top:28px;font-size:13px;opacity:.7}
-.lb{position:fixed;inset:0;z-index:50;background:rgba(10,8,6,.94);display:none;flex-direction:column;color:#fff}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,8,6,.98);display:none;flex-direction:column;color:#fff}
 .lb.on{display:flex}
 .lb .bar{display:flex;align-items:center;gap:12px;padding:10px 16px;font-size:15px}
 .lb .bar span{margin-right:auto}
@@ -138,7 +147,7 @@ footer .btn{background:#c9a27e;border-color:#c9a27e;color:#241c16;margin-top:16p
 <body>
 <nav>
   <a class="logo" href="#top"><img src="img/elveero-logo.png" alt="Elveero by Namoh"></a>
-  <div class="links"><a href="#residential">Residential</a><a href="#commercial">Commercial</a><a href="#process">Process</a><a href="#designers">For designers</a><a href="#factory">Factory</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#residential">Residential</a><a href="#commercial">Commercial</a><a href="#kitchens">Kitchens</a><a href="#wardrobes">Wardrobes</a><a href="#process">Process</a><a href="#designers">For designers</a><a href="#factory">Factory</a><a href="#contact">Contact</a></div>
 </nav>
 
 <div id="home">
@@ -166,6 +175,11 @@ footer .btn{background:#c9a27e;border-color:#c9a27e;color:#241c16;margin-top:16p
 <section class="band" id="work"><div class="wrap">
   <div class="whead"><h2>Projects</h2><div class="chips" id="chips"></div></div>
   <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" id="collections" style="border-top:1px solid var(--line)"><div class="wrap">
+  <div class="whead"><div><h2>Collections</h2><p class="csub">Kitchens and wardrobes from our sites, browse by type.</p></div><div class="chips" id="ctabs"></div></div>
+  <div class="cg" id="cg"></div>
 </div></section>
 
 <section class="band" id="process" style="border-top:1px solid var(--line)">
@@ -297,6 +311,39 @@ const count=t=>PROJECTS.filter(p=>t==='All'||p.type===t).length;
 chips.innerHTML=['All',...TYPES].filter(t=>count(t)).map(t=>`<button data-t="${t}" aria-pressed="${t==='All'}">${t}<small>${count(t)}</small></button>`).join('');
 const setFilter=t=>{chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===t));grid.querySelectorAll('.card').forEach(c=>c.hidden=!(t==='All'||c.dataset.type===t))};
 chips.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.t;if(t==='All'){setFilter('All');history.replaceState(null,'','#work')}else location.hash=t.toLowerCase()}));
+
+const COLL=[
+ {id:'kitchens',name:'Kitchens',items:[
+  ['kitchen-sage-1','L-shaped kitchen in sage grey with profile handles, tall oven unit and wicker pull-outs'],
+  ['kitchen-walnut-1','Straight kitchen in white and walnut with tall appliance unit and fluted glass wall cabinets'],
+  ['kitchen-ash-1','L-shaped kitchen in ash grey, handleless, with tall oven unit'],
+  ['kitchen-ash-2','Ash grey kitchen with a lit glass display tower'],
+  ['kitchen-blue-1','L-shaped kitchen in powder blue high gloss with groove handles'],
+  ['kitchen-blue-2','Powder blue kitchen with tall oven unit, glass crockery unit and drawer stack'],
+  ['kitchen-grey-1','U-shaped kitchen in white with grey groove profiles'],
+  ['kitchen-white-1','White high-gloss overhead units with glass-front cabinets'],
+  ['kitchen-cream-1','Cream kitchenette with smoked glass wall cabinets'],
+  ['kitchen-cream-2','Cream base units with drawer stack and knob handles'],
+  ['@gupta','kitchen-1','Handleless kitchen with glass wall units'],
+  ['@gupta','kitchen-4','Corner unit with pull-out baskets'],
+  ['@gupta','kitchen-6','Aluminium-frame glass wall units'],
+  ['@gupta','kitchen-8','Glass wall units and lit counter screen'],
+  ['@gupta','kitchen-11','Wicker basket pull-outs in a tall unit']]},
+ {id:'wardrobes',name:'Wardrobes',items:[
+  ['wardrobe-sage-1','Sage wardrobe in PU finish with framed shutters and loft'],
+  ['wardrobe-blue-1','4-door hinged wardrobe in powder blue with long bar handles'],
+  ['wardrobe-sliding-1','2-door sliding wardrobe with loft'],
+  ['wardrobe-white-1','5-door handleless wardrobe in white matte'],
+  ['@gupta','study-5','Sliding wardrobe with full-height handles'],
+  ['@gupta','study-4','Wardrobe interior with drawers and shelves'],
+  ['@gupta','gbed-3','Guest bedroom sliding wardrobe']]}];
+const cItems=c=>c.items.map(x=>x[0][0]==='@'?{src:`img/${x[0].slice(1)}-${x[1]}.jpg`,sm:`img/${x[0].slice(1)}-${x[1]}-s.jpg`,alt:x[2],room:x[2],from:(PROJECTS.find(p=>p.id===x[0].slice(1))||{}).name}:{src:`img/col-${x[0]}.jpg`,sm:`img/col-${x[0]}-s.jpg`,alt:x[1],room:x[1]});
+const ctabs=document.getElementById('ctabs'),cg=document.getElementById('cg');let CUR=[];
+const setColl=id=>{const c=COLL.find(x=>x.id===id)||COLL[0];CUR=cItems(c);ctabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c.id));
+ cg.innerHTML=CUR.map((x,i)=>`<figure><button data-ci="${i}" aria-label="Open photo: ${esc(x.alt)}"><img src="${x.sm}" alt="${esc(x.alt)}" loading="lazy"></button><figcaption>${esc(x.alt)}${x.from?`<span>From ${esc(x.from)}</span>`:''}</figcaption></figure>`).join('')};
+ctabs.innerHTML=COLL.map(c=>`<button data-c="${c.id}">${c.name}<small>${c.items.length}</small></button>`).join('');
+ctabs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.c}));
+setColl('kitchens');
 const home=document.getElementById('home'),pv=document.getElementById('pview');
 function renderProject(p){
  const all=photos(p);
@@ -317,7 +364,7 @@ function renderProject(p){
 function route(){
  const id=location.hash.slice(1),p=PROJECTS.find(x=>x.id===id);
  if(p){renderProject(p);home.hidden=true;pv.hidden=false;scrollTo(0,0);return}
- pv.hidden=true;home.hidden=false;const ft=TYPES.find(t=>t.toLowerCase()===id);if(ft){setFilter(count(ft)?ft:'All');document.getElementById('work').scrollIntoView();return}const el=id&&document.getElementById(id);if(el)el.scrollIntoView();
+ pv.hidden=true;home.hidden=false;const cc=COLL.find(c=>c.id===id);if(cc){setColl(cc.id);document.getElementById('collections').scrollIntoView();return}const ft=TYPES.find(t=>t.toLowerCase()===id);if(ft){setFilter(count(ft)?ft:'All');document.getElementById('work').scrollIntoView();return}const el=id&&document.getElementById(id);if(el)el.scrollIntoView();
 }
 addEventListener('hashchange',route);
 
@@ -327,6 +374,7 @@ const show=i=>{cur=(i+ALL.length)%ALL.length;const a=ALL[cur];if(a.vid){li.hidde
 const open=i=>{last=document.activeElement;show(i);lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('lbClose').focus()};
 const close=()=>{lv.pause();lb.classList.remove('on');document.body.style.overflow='';last&&last.focus()};
 pv.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)open(+b.dataset.i)});
+cg.addEventListener('click',e=>{const b=e.target.closest('[data-ci]');if(b){ALL=CUR;open(+b.dataset.ci)}});
 document.getElementById('lbPrev').onclick=()=>show(cur-1);
 document.getElementById('lbNext').onclick=()=>show(cur+1);
 document.getElementById('lbClose').onclick=close;
