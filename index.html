@@ -121,6 +121,7 @@ nav .links a:hover{color:var(--acc)}
 .cg figcaption{font-size:14px;line-height:1.45;margin-top:8px}
 .cg figcaption span{display:block;font-size:13px;color:var(--mute)}
 @media(max-width:600px){.cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cg figcaption{font-size:13px}}
+@media(max-width:600px){#cgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#cgrid img{aspect-ratio:1}#cgrid .cb{padding:10px}#cgrid .meta{display:none}#cgrid h3{font-size:18px;margin:2px 0}#cgrid p{font-size:13px}}
 footer{background:light-dark(#2b2019,#0f0b08);color:#f2ebe1}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:24px}
 footer p{margin-top:8px;opacity:.85}
@@ -178,8 +179,8 @@ footer .btn{background:#c9a27e;border-color:#c9a27e;color:#241c16;margin-top:16p
 </div></section>
 
 <section class="band" id="collections" style="border-top:1px solid var(--line)"><div class="wrap">
-  <div class="whead"><div><h2>Collections</h2><p class="csub">Kitchens and wardrobes from our sites, browse by type.</p></div><div class="chips" id="ctabs"></div></div>
-  <div class="cg" id="cg"></div>
+  <div class="whead"><div><h2>Collections</h2><p class="csub">Browse our work by type of furniture.</p></div></div>
+  <div class="grid" id="cgrid"></div>
 </div></section>
 
 <section class="band" id="process" style="border-top:1px solid var(--line)">
@@ -313,7 +314,7 @@ const setFilter=t=>{chips.querySelectorAll('button').forEach(x=>x.setAttribute('
 chips.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.t;if(t==='All'){setFilter('All');history.replaceState(null,'','#work')}else location.hash=t.toLowerCase()}));
 
 const COLL=[
- {id:'kitchens',name:'Kitchens',items:[
+ {id:'kitchens',name:'Kitchens',intro:'L-shaped, U-shaped and straight kitchens, from high gloss to handleless, made in our factory.',items:[
   ['kitchen-sage-1','L-shaped kitchen in sage grey with profile handles, tall oven unit and wicker pull-outs'],
   ['kitchen-walnut-1','Straight kitchen in white and walnut with tall appliance unit and fluted glass wall cabinets'],
   ['kitchen-ash-1','L-shaped kitchen in ash grey, handleless, with tall oven unit'],
@@ -329,7 +330,7 @@ const COLL=[
   ['@gupta','kitchen-6','Aluminium-frame glass wall units'],
   ['@gupta','kitchen-8','Glass wall units and lit counter screen'],
   ['@gupta','kitchen-11','Wicker basket pull-outs in a tall unit']]},
- {id:'wardrobes',name:'Wardrobes',items:[
+ {id:'wardrobes',name:'Wardrobes',intro:'Hinged and sliding wardrobes with lofts and fitted interiors, made in our factory.',items:[
   ['wardrobe-sage-1','Sage wardrobe in PU finish with framed shutters and loft'],
   ['wardrobe-blue-1','4-door hinged wardrobe in powder blue with long bar handles'],
   ['wardrobe-sliding-1','2-door sliding wardrobe with loft'],
@@ -338,12 +339,17 @@ const COLL=[
   ['@gupta','study-4','Wardrobe interior with drawers and shelves'],
   ['@gupta','gbed-3','Guest bedroom sliding wardrobe']]}];
 const cItems=c=>c.items.map(x=>x[0][0]==='@'?{src:`img/${x[0].slice(1)}-${x[1]}.jpg`,sm:`img/${x[0].slice(1)}-${x[1]}-s.jpg`,alt:x[2],room:x[2],from:(PROJECTS.find(p=>p.id===x[0].slice(1))||{}).name}:{src:`img/col-${x[0]}.jpg`,sm:`img/col-${x[0]}-s.jpg`,alt:x[1],room:x[1]});
-const ctabs=document.getElementById('ctabs'),cg=document.getElementById('cg');let CUR=[];
-const setColl=id=>{const c=COLL.find(x=>x.id===id)||COLL[0];CUR=cItems(c);ctabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c.id));
- cg.innerHTML=CUR.map((x,i)=>`<figure><button data-ci="${i}" aria-label="Open photo: ${esc(x.alt)}"><img src="${x.sm}" alt="${esc(x.alt)}" loading="lazy"></button><figcaption>${esc(x.alt)}${x.from?`<span>From ${esc(x.from)}</span>`:''}</figcaption></figure>`).join('')};
-ctabs.innerHTML=COLL.map(c=>`<button data-c="${c.id}">${c.name}<small>${c.items.length}</small></button>`).join('');
-ctabs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.c}));
-setColl('kitchens');
+let CUR=[];
+document.getElementById('cgrid').innerHTML=COLL.map(c=>{const it=cItems(c);return `<a class="card" href="#${c.id}"><img src="${it[0].sm}" alt="${esc(c.name)}" loading="lazy"><div class="cb"><div class="meta"><span class="tag k">Collection</span></div><h3>${esc(c.name)}</h3><p>${it.length} photos</p></div></a>`}).join('');
+function renderColl(c){
+ CUR=cItems(c);
+ pv.innerHTML=`<div class="wrap"><a class="back" href="#collections">&larr; All collections</a>
+ <div class="ph"><div class="meta"><span class="tag k">Collection</span></div><h2>${esc(c.name)}</h2><p>${esc(c.intro)}</p></div>
+ <div class="jump">${COLL.map(x=>`<button aria-pressed="${x.id===c.id}" data-c="${x.id}">${esc(x.name)} (${x.items.length})</button>`).join('')}</div>
+ <div class="cg" id="cg">${CUR.map((x,i)=>`<figure><button data-ci="${i}" aria-label="Open photo: ${esc(x.alt)}"><img src="${x.sm}" alt="${esc(x.alt)}" loading="lazy"></button><figcaption>${esc(x.alt)}${x.from?`<span>From ${esc(x.from)}</span>`:''}</figcaption></figure>`).join('')}</div>
+ <div class="share"><a class="btn" href="https://wa.me/917972002000?text=${encodeURIComponent(`Hi, I saw your ${c.name.toLowerCase()} on the Elveero portfolio and would like a quote.`)}">Ask for a quote</a><a class="btn o" href="https://wa.me/?text=${encodeURIComponent(`Elveero ${c.name.toLowerCase()}: ${base()}#${c.id}`)}">Share on WhatsApp</a></div></div>`;
+ pv.querySelectorAll('.jump button').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.c}));
+}
 const home=document.getElementById('home'),pv=document.getElementById('pview');
 function renderProject(p){
  const all=photos(p);
@@ -364,7 +370,8 @@ function renderProject(p){
 function route(){
  const id=location.hash.slice(1),p=PROJECTS.find(x=>x.id===id);
  if(p){renderProject(p);home.hidden=true;pv.hidden=false;scrollTo(0,0);return}
- pv.hidden=true;home.hidden=false;const cc=COLL.find(c=>c.id===id);if(cc){setColl(cc.id);document.getElementById('collections').scrollIntoView();return}const ft=TYPES.find(t=>t.toLowerCase()===id);if(ft){setFilter(count(ft)?ft:'All');document.getElementById('work').scrollIntoView();return}const el=id&&document.getElementById(id);if(el)el.scrollIntoView();
+ const cc=COLL.find(c=>c.id===id);if(cc){renderColl(cc);home.hidden=true;pv.hidden=false;scrollTo(0,0);return}
+ pv.hidden=true;home.hidden=false;const ft=TYPES.find(t=>t.toLowerCase()===id);if(ft){setFilter(count(ft)?ft:'All');document.getElementById('work').scrollIntoView();return}const el=id&&document.getElementById(id);if(el)el.scrollIntoView();
 }
 addEventListener('hashchange',route);
 
@@ -373,8 +380,8 @@ const lv=document.getElementById('lbVid');
 const show=i=>{cur=(i+ALL.length)%ALL.length;const a=ALL[cur];if(a.vid){li.hidden=true;li.removeAttribute('src');lv.hidden=false;lv.src=a.src;lv.poster=a.sm;lv.play().catch(()=>{})}else{lv.pause();lv.hidden=true;lv.removeAttribute('src');li.hidden=false;li.src=a.src;li.alt=a.alt}cap.textContent=`${a.room}. ${cur+1} of ${ALL.length}`};
 const open=i=>{last=document.activeElement;show(i);lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('lbClose').focus()};
 const close=()=>{lv.pause();lb.classList.remove('on');document.body.style.overflow='';last&&last.focus()};
-pv.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)open(+b.dataset.i)});
-cg.addEventListener('click',e=>{const b=e.target.closest('[data-ci]');if(b){ALL=CUR;open(+b.dataset.ci)}});
+pv.addEventListener('click',e=>{const c=e.target.closest('[data-ci]');if(c){ALL=CUR;open(+c.dataset.ci);return}const b=e.target.closest('[data-i]');if(b)open(+b.dataset.i)});
+
 document.getElementById('lbPrev').onclick=()=>show(cur-1);
 document.getElementById('lbNext').onclick=()=>show(cur+1);
 document.getElementById('lbClose').onclick=close;
