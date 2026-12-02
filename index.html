@@ -6,22 +6,22 @@
 <title>Elveero Work Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday trade: raw, exact, confident, like a good workshop
    IDEA a workshop drawing sheet: each project is a sheet with a title block, photos as the plates
    PICTURE the real Keystone conference room, full width, framed like a sheet with its title block
-   COLOUR birch-ply field, white paper, near-black ink, ply-edge brown, safety orange accent
-   TYPE Archivo wide 800 for display, Archivo for text
+   COLOUR ivory ground, walnut accent, taupe support, deep brown ink
+   TYPE DM Serif Display for headings, Manrope for text
    LAYOUT title across top, photo sheet full width; each room a row of text beside its photo set; phone stacks */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13100c);--ink:light-dark(#1b1712,#f2ece3);--mute:light-dark(#6a6158,#a89c8f);--ply:light-dark(#ecd09f,#33281a);--edge:light-dark(#b97a33,#d39a52);--acc:light-dark(#d93d17,#ff6a3d);--paper:light-dark(#fffdf9,#1b1712);--line:light-dark(#e4dccf,#3a3128);--card:light-dark(#fbf8f3,#1a1611)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f1ea,#16110d);--ink:light-dark(#241c16,#f2ebe1);--mute:light-dark(#6e6152,#ab9d8b);--ply:light-dark(#ede3d5,#211a14);--edge:light-dark(#a08c78,#8c7a66);--acc:light-dark(#4a3426,#c9a27e);--on-acc:light-dark(#f6f1ea,#16110d);--paper:light-dark(#fbf8f3,#1c1611);--line:light-dark(#e2d8cb,#3a2f26);--card:light-dark(#fbf8f3,#1c1611)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
-h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.08;margin:0;text-wrap:balance}
 h1{font-size:clamp(34px,5.4vw,56px)}
 h2{font-size:clamp(28px,3.6vw,42px)}
 h3{font-size:24px}
@@ -47,12 +47,12 @@ nav .links a:hover{color:var(--acc)}
 .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:28px}
 .top p{font-size:17px;max-width:46ch}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:4px;font:600 15px Archivo,sans-serif;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
-.btn.o{background:transparent;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:24px;font:600 15px Manrope,sans-serif;text-decoration:none;border:1.5px solid var(--acc);background:var(--acc);color:var(--on-acc);cursor:pointer}
+.btn.o{background:transparent;color:var(--acc)}
 .btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.sheet{background:var(--paper);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--edge)}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .cover{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;cursor:zoom-in}
-.tblock{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));border-top:2px solid var(--ink)}
+.tblock{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));border-top:1px solid var(--line)}
 .tblock div{padding:9px 14px;border-right:1px solid var(--line);font-size:15px;font-weight:600}
 .tblock b{display:block;font-size:13px;color:var(--mute);font-weight:500}
 .ph .note,.note{font-size:13px;color:var(--mute);margin-top:12px}
@@ -60,22 +60,22 @@ nav .links a:hover{color:var(--acc)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .chips button{flex:none}
 .chips small{font-weight:500;opacity:.7;margin-left:4px}
-.chips button,.jump button{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
-.chips button[aria-pressed=true],.jump button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips button,.jump button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge);background:transparent;color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true],.jump button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px}
-.card{display:block;text-decoration:none;border:2px solid var(--ink);background:var(--card);transition:transform .2s,box-shadow .2s}
+.card{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);transition:transform .2s,box-shadow .2s}
 .card[hidden]{display:none}
-.card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--edge)}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 60%;border-bottom:2px solid var(--ink)}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px color-mix(in srgb,var(--ink) 12%,transparent)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 60%;border-bottom:1px solid var(--line)}
 .card .cb{padding:12px 14px 14px}
 .card h3{font-size:20px;margin:8px 0 4px}
 .card p{font-size:14px;color:var(--mute)}
 .meta{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:3px;background:var(--ply)}
-.tag.k{background:var(--ink);color:var(--bg)}
+.tag{font-size:13px;font-weight:600;padding:3px 12px;border-radius:20px;background:var(--ply)}
+.tag.k{background:var(--acc);color:var(--on-acc)}
 .back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;margin-bottom:10px}
 .back:hover{color:var(--acc)}
-.ph{padding-bottom:22px;border-bottom:2px solid var(--ink);margin-bottom:22px}
+.ph{padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:22px}
 .ph h2{margin:12px 0 10px}
 .ph p{font-size:17px;max-width:62ch}
 .rs{font-size:15px;color:var(--mute);margin:-4px 0 14px;min-height:1.5em}
@@ -84,7 +84,7 @@ nav .links a:hover{color:var(--acc)}
 .jump{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 .jump button{flex:none}
 .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px}
-.pg button{padding:0;border:2px solid var(--ink);background:var(--paper);cursor:zoom-in;overflow:hidden;position:relative;aspect-ratio:4/3}
+.pg button{padding:0;border:1px solid var(--line);border-radius:10px;background:var(--paper);cursor:zoom-in;overflow:hidden;position:relative;aspect-ratio:4/3}
 .pg button img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .pg button:hover img{transform:scale(1.04)}
 .pg.tall button{aspect-ratio:3/4}
@@ -94,22 +94,22 @@ nav .links a:hover{color:var(--acc)}
 .route{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px;margin-top:28px;position:relative}
 .route::before{content:"";position:absolute;left:8px;right:8px;top:9px;height:3px;background:var(--edge)}
 .st{position:relative;padding-top:34px}
-.st::before{content:"";position:absolute;top:0;left:0;width:21px;height:21px;border-radius:50%;background:var(--bg);border:4px solid var(--ink)}
+.st::before{content:"";position:absolute;top:0;left:0;width:21px;height:21px;border-radius:50%;background:var(--bg);border:3px solid var(--edge)}
 .st.k::before{background:var(--acc);border-color:var(--acc)}
-.st b{display:block;font-size:17px;font-stretch:112%;margin-bottom:4px}
+.st b{display:block;font-size:17px;margin-bottom:4px}
 .st p{font-size:15px;color:var(--mute)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:26px}
-.box{border:2px solid var(--ink);padding:22px 24px;background:var(--card)}
+.box{border:1px solid var(--line);border-radius:14px;padding:22px 24px;background:var(--card)}
 .box ul{margin:10px 0 0;padding-left:20px}
 .box li{margin:6px 0}
 .fac{background:var(--ply)}
 .fac .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
 .fac p{font-size:17px;margin-top:14px;max-width:46ch}
 .fac svg{width:100%;height:auto;display:block}
-footer{background:var(--ink);color:var(--bg)}
+footer{background:light-dark(#2b2019,#0f0b08);color:#f2ebe1}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:24px}
 footer p{margin-top:8px;opacity:.85}
-footer .btn{background:var(--acc);border-color:var(--acc);color:#fff;margin-top:16px}
+footer .btn{background:#c9a27e;border-color:#c9a27e;color:#241c16;margin-top:16px}
 .fine{margin-top:28px;font-size:13px;opacity:.7}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(10,8,6,.94);display:none;flex-direction:column;color:#fff}
 .lb.on{display:flex}
@@ -120,7 +120,7 @@ footer .btn{background:var(--acc);border-color:var(--acc);color:#fff;margin-top:
 .lb video[hidden],.lb img[hidden]{display:none}
 .pg button i{position:absolute;top:50%;left:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(20,16,12,.7);box-shadow:0 0 0 3px rgba(255,255,255,.85)}
 .pg button i::after{content:"";position:absolute;left:22px;top:17px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #fff}
-.lb button{min-width:44px;min-height:44px;border-radius:22px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:600 15px Archivo,sans-serif;cursor:pointer;padding:0 14px}
+.lb button{min-width:44px;min-height:44px;border-radius:22px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:600 15px Manrope,sans-serif;cursor:pointer;padding:0 14px}
 @media(max-width:900px){.route{grid-template-columns:repeat(4,minmax(0,1fr))}.route::before{display:none}}
 @media(max-width:760px){.top,.ph,.two,.fac .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}.cover{aspect-ratio:4/3}}
 @media(max-width:600px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}.pg.tall button{aspect-ratio:3/4}
@@ -162,7 +162,7 @@ footer .btn{background:var(--acc);border-color:var(--acc);color:#fff;margin-top:
   <div class="grid" id="grid"></div>
 </div></section>
 
-<section class="band" id="process" style="border-top:2px solid var(--ink)">
+<section class="band" id="process" style="border-top:1px solid var(--line)">
   <div class="wrap">
     <h2>How every project runs</h2>
     <div class="route">
@@ -177,7 +177,7 @@ footer .btn{background:var(--acc);border-color:var(--acc);color:#fff;margin-top:
   </div>
 </section>
 
-<section class="band" id="designers" style="border-top:2px solid var(--ink)">
+<section class="band" id="designers" style="border-top:1px solid var(--line)">
   <div class="wrap">
     <h2>For architects and interior designers</h2>
     <div class="two">
@@ -309,8 +309,8 @@ st.addEventListener('pointerdown',e=>{sx=e.clientX});
 st.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40)show(cur+(d<0?1:-1))});
 
 const stack=document.getElementById('stack');let g='';
-const cols=['#e8cfa0','#efece6','#3b3e44','#8a5a3b','#e8cfa0','#a9573c','#e8cfa0','#c79d6d','#7d8b7a','#e8cfa0'];
-cols.forEach((c,i)=>{const y=250-i*22,x=40+(i%3)*10;g+=`<path d="M${x} ${y}L${x+360} ${y}L${x+420} ${y-40}L${x+60} ${y-40}Z" fill="${c}" stroke="#1b1712" stroke-width="1.5"/><rect x="${x}" y="${y}" width="360" height="18" fill="#d39a52" stroke="#1b1712" stroke-width="1.5"/><path d="M${x+360} ${y}L${x+420} ${y-40}L${x+420} ${y-22}L${x+360} ${y+18}Z" fill="#b97a33" stroke="#1b1712" stroke-width="1.5"/>`});
+const cols=['#e9dccb','#f6f1ea','#4a3426','#a08c78','#e9dccb','#6b4a35','#e9dccb','#c9a27e','#8a7a6a','#e9dccb'];
+cols.forEach((c,i)=>{const y=250-i*22,x=40+(i%3)*10;g+=`<path d="M${x} ${y}L${x+360} ${y}L${x+420} ${y-40}L${x+60} ${y-40}Z" fill="${c}" stroke="#3a2a1f" stroke-width="1.5"/><rect x="${x}" y="${y}" width="360" height="18" fill="#b89a7c" stroke="#3a2a1f" stroke-width="1.5"/><path d="M${x+360} ${y}L${x+420} ${y-40}L${x+420} ${y-22}L${x+360} ${y+18}Z" fill="#8c6f55" stroke="#3a2a1f" stroke-width="1.5"/>`});
 stack.innerHTML=`<ellipse cx="270" cy="276" rx="250" ry="14" fill="rgba(0,0,0,.15)"/>`+g;
 
 route();
