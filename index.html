@@ -355,7 +355,7 @@ const setFilter=t=>{chips.querySelectorAll('button').forEach(x=>x.setAttribute('
 chips.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.t;if(t==='All'){setFilter('All');history.replaceState(null,'','#work')}else location.hash=t.toLowerCase()}));
 
 const COLL=[
- {id:'kitchens',name:'Kitchens',intro:'L-shaped, U-shaped and straight kitchens, from high gloss to handleless, made in our factory.',items:[
+ {id:'kitchens',cover:'gupta-kitchen-p1',name:'Kitchens',intro:'L-shaped, U-shaped and straight kitchens, from high gloss to handleless, made in our factory.',items:[
   ['kitchen-sage-1','L-shaped kitchen in sage grey with profile handles, tall oven unit and wicker pull-outs'],
   ['kitchen-walnut-1','Straight kitchen in white and walnut with tall appliance unit and fluted glass wall cabinets'],
   ['kitchen-ash-1','L-shaped kitchen in ash grey, handleless, with tall oven unit'],
@@ -368,7 +368,7 @@ const COLL=[
   ['kitchen-cream-2','Cream base units with drawer stack and knob handles'],
   ['@gupta','kitchen-4','Corner unit with pull-out baskets'],
   ['@gupta','kitchen-11','Wicker basket pull-outs in a tall unit']]},
- {id:'wardrobes',name:'Wardrobes',intro:'Hinged and sliding wardrobes with lofts and fitted interiors, made in our factory.',items:[
+ {id:'wardrobes',cover:'col-wardrobe-blue-1',name:'Wardrobes',intro:'Hinged and sliding wardrobes with lofts and fitted interiors, made in our factory.',items:[
   ['wardrobe-sage-1','Sage wardrobe in PU finish with framed shutters and loft'],
   ['wardrobe-blue-1','4-door hinged wardrobe in powder blue with long bar handles'],
   ['wardrobe-sliding-1','2-door sliding wardrobe with loft'],
@@ -376,14 +376,14 @@ const COLL=[
   ['@gupta','study-5','Sliding wardrobe with full-height handles'],
   ['@gupta','study-4','Wardrobe interior with drawers and shelves'],
   ['@gupta','gbed-3','Guest bedroom sliding wardrobe']]},
- {id:'workstations',name:'Workstations',intro:'Linear and cluster workstations with screens, wire management and pedestal storage, made in our factory.',items:[]},
- {id:'conference',name:'Conference tables',intro:'Conference and meeting tables with cable boxes and matching storage, made in our factory.',items:[]},
- {id:'cabins',name:'Director and cabin desks',intro:'Director desks and cabin furniture with side storage, made in our factory.',items:[]}];
+ {id:'workstations',cover:'keystone-work-3',name:'Workstations',intro:'Linear and cluster workstations with screens, wire management and pedestal storage, made in our factory.',items:[]},
+ {id:'conference',cover:'keystone-conf-1',name:'Conference tables',intro:'Conference and meeting tables with cable boxes and matching storage, made in our factory.',items:[]},
+ {id:'cabins',cover:'keystone-cabin-1',name:'Director and cabin desks',intro:'Director desks and cabin furniture with side storage, made in our factory.',items:[]}];
 const cItems=c=>{const out=c.items.map(x=>x[0][0]==='@'?{src:`img/${x[0].slice(1)}-${x[1]}.jpg`,sm:`img/${x[0].slice(1)}-${x[1]}-s.jpg`,alt:x[2],room:x[2],from:(PROJECTS.find(p=>p.id===x[0].slice(1))||{}).name}:{src:`img/col-${x[0]}.jpg`,sm:`img/col-${x[0]}-s.jpg`,alt:x[1],room:x[1]});
  PROJECTS.forEach(p=>p.rooms.forEach(r=>{if((r.coll||[]).includes(c.id))r.photos.forEach(x=>{if(x[2]!=='video'&&!out.some(o=>o.src===img(p.id,x[0])))out.push({src:img(p.id,x[0]),sm:img(p.id,x[0],1),alt:x[1],room:x[1],from:p.name})})}));
  return out};
 let CUR=[];
-document.getElementById('cgrid').innerHTML=COLL.map(c=>{const it=cItems(c);return `<a class="card" href="#${c.id}"><img src="${it[0].sm}" alt="${esc(c.name)}" loading="lazy"><div class="cb"><div class="meta"><span class="tag k">Collection</span></div><h3>${esc(c.name)}</h3><p>${it.length} photos</p></div></a>`}).join('');
+document.getElementById('cgrid').innerHTML=COLL.map(c=>{const it=cItems(c);return `<a class="card" href="#${c.id}"><img src="${c.cover?`img/${c.cover}-s.jpg`:it[0].sm}" alt="${esc(c.name)}" loading="lazy"><div class="cb"><div class="meta"><span class="tag k">Collection</span></div><h3>${esc(c.name)}</h3><p>${it.length} photos</p></div></a>`}).join('');
 function renderColl(c){
  CUR=cItems(c);
  pv.innerHTML=`<div class="wrap"><a class="back" href="#collections">&larr; All collections</a>
