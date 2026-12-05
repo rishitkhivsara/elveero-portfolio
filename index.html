@@ -61,6 +61,15 @@ nav .links a:hover{color:var(--acc)}
 .btn.o{background:transparent;color:var(--acc)}
 .btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .sheet{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.slides{position:relative;aspect-ratio:16/8;overflow:hidden;background:#1a1410}
+.slides a{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+.slides a.on{opacity:1;pointer-events:auto}
+.slides img,.slides video{width:100%;height:100%;object-fit:cover;display:block}
+.dots{position:absolute;right:14px;bottom:12px;display:flex;gap:6px;z-index:2}
+.dots button{width:28px;height:28px;border:0;background:transparent;padding:0;display:grid;place-items:center;cursor:pointer}
+.dots button::after{content:'';width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.dots button[aria-current=true]::after{background:#fff;width:20px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){.slides a{transition:none}}
 .cover{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;cursor:zoom-in}
 .tblock{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));border-top:1px solid var(--line)}
 .tblock div{padding:9px 14px;border-right:1px solid var(--line);font-size:15px;font-weight:600}
@@ -150,7 +159,7 @@ footer .btn{background:#c9a27e;border-color:#c9a27e;color:#241c16;margin-top:16p
 .pg button i::after{content:"";position:absolute;left:22px;top:17px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #fff}
 .lb button{min-width:44px;min-height:44px;border-radius:22px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:600 15px Manrope,sans-serif;cursor:pointer;padding:0 14px}
 @media(max-width:900px){.route{grid-template-columns:repeat(4,minmax(0,1fr))}.route::before{display:none}}
-@media(max-width:760px){.top,.ph,.two,.fac .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}.cover{aspect-ratio:4/3}}
+@media(max-width:760px){.top,.ph,.two,.fac .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}.cover,.slides{aspect-ratio:4/3}}
 @media(max-width:600px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}.pg.tall button{aspect-ratio:3/4}
 .pg button span{display:none}.route{grid-template-columns:minmax(0,1fr);gap:14px;border-left:3px solid var(--edge);margin-left:9px;padding-left:22px}.st{padding-top:0}.st::before{left:-35px}}
 @media(max-width:600px){nav{flex-wrap:nowrap;gap:14px;padding:8px 16px}.logo img{height:30px}nav .links{flex-wrap:nowrap;overflow-x:auto;gap:16px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}nav .links::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}nav .links{flex:1}nav .links a{white-space:nowrap;font-size:15px;flex:none}.logo{flex:none}h1{font-size:32px}.top p{font-size:16px}.btns .btn{flex:1;justify-content:center}.tblock div{font-size:14px;padding:7px 10px}.whead{margin-bottom:14px}.card h3{font-size:18px}.lb .bar{padding:8px 10px;font-size:14px}.lb .bar button{padding:0 10px}}
@@ -174,10 +183,10 @@ footer .btn{background:#c9a27e;border-color:#c9a27e;color:#241c16;margin-top:16p
       </div>
     </div>
     <div class="sheet">
-      <a href="#keystone"><img class="cover" src="img/keystone-conf-1.jpg" alt="Keystone office conference room"></a>
+      <div class="slides" id="slides" aria-roledescription="carousel"></div>
       <div class="tblock">
-        <div><b>Featured project</b>Keystone office</div>
-        <div><b>Type</b>Commercial office</div>
+        <div><b>Featured project</b><span id="hName"></span></div>
+        <div><b>Type</b><span id="hType"></span></div>
         <div><b>Spaces</b><span id="nRooms"></span></div>
         <div><b>Photos</b><span id="nPhotos"></span></div>
       </div>
@@ -354,8 +363,20 @@ const base=()=>location.href.split('#')[0];
 const photos=p=>p.rooms.flatMap(r=>r.photos.map(ph=>({room:r.name,rid:r.id,src:ph[2]==='video'?`img/${p.id}-${ph[0]}.mp4`:img(p.id,ph[0]),sm:img(p.id,ph[0],1),alt:ph[1],vid:ph[2]==='video'})));
 const nVid=p=>p.rooms.reduce((a,r)=>a+r.photos.filter(x=>x[2]==='video').length,0);
 const nPh=p=>p.rooms.reduce((a,r)=>a+r.photos.length,0);
-document.getElementById('nRooms').textContent=PROJECTS[0].rooms.length;
-document.getElementById('nPhotos').textContent=nPh(PROJECTS[0]);
+const HERO=[{i:'gupta-crock-p6',p:'gupta',alt:'4BHK Residence dining and crockery wall'},{i:'keystone-conf-1',p:'keystone',alt:'Keystone office boardroom'},{i:'gupta-mbed-p2',p:'gupta',alt:'4BHK Residence master bedroom'},{i:'keystone-work-3',p:'keystone',alt:'Keystone office open workstations'}];
+(function(){
+ const box=document.getElementById('slides'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ box.innerHTML=HERO.map((h,k)=>`<a href="#${h.p}" aria-label="${esc(h.alt)}">${h.v?`<video muted playsinline preload="${k===0?'auto':'none'}" poster="img/${h.v}.jpg" src="img/${h.v}.mp4"></video>`:`<img src="img/${h.i}.jpg" alt="${esc(h.alt)}" ${k?'loading="lazy"':''}>`}</a>`).join('')+`<div class="dots">${HERO.map((h,k)=>`<button aria-label="Show slide ${k+1}"></button>`).join('')}</div>`;
+ const sl=[...box.querySelectorAll('a')],dots=[...box.querySelectorAll('.dots button')];let i=-1,t=null;
+ const info=k=>{const p=PROJECTS.find(x=>x.id===HERO[k].p);document.getElementById('hName').textContent=p.name;document.getElementById('hType').textContent=`${p.type} ${p.kind.toLowerCase()}`;document.getElementById('nRooms').textContent=p.rooms.length;document.getElementById('nPhotos').textContent=nPh(p)};
+ const go=k=>{clearTimeout(t);if(i>=0){const ov=sl[i].querySelector('video');if(ov)ov.pause()}i=(k+sl.length)%sl.length;sl.forEach((a,n)=>a.classList.toggle('on',n===i));dots.forEach((d,n)=>d.setAttribute('aria-current',n===i));info(i);
+  const v=sl[i].querySelector('video');
+  if(v&&!rm){v.currentTime=0;v.play().then(()=>{v.onended=()=>go(i+1)}).catch(()=>{t=setTimeout(()=>go(i+1),5500)})}
+  else if(!rm)t=setTimeout(()=>go(i+1),5500)};
+ dots.forEach((d,n)=>d.addEventListener('click',()=>go(n)));
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(t);const v=sl[i].querySelector('video');if(v)v.pause()}else go(i)});
+ go(rm?1:0);
+})();
 
 const FEATURED=['gupta','keystone','vj','mahaveer','bora','krpr'];
 const card=p=>`<a class="card" href="#${p.id}" data-g="${esc(p.group)}"><img src="${img(p.id,p.rooms[0].photos[0][0],1)}" alt="${esc(p.name)}" loading="lazy"><div class="cb"><div class="meta"><span class="tag k">${esc(p.type)}</span><span class="tag">${esc(p.kind)}</span></div><h3>${esc(p.name)}</h3><p>${p.rooms.length} spaces, ${nPh(p)-nVid(p)} photos${nVid(p)?`, ${nVid(p)} video${nVid(p)>1?'s':''}`:''}</p></div></a>`;
