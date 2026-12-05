@@ -62,7 +62,7 @@ nav .links a:hover{color:var(--acc)}
 .btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .sheet{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .slides{position:relative;aspect-ratio:16/8;overflow:hidden;background:#1a1410}
-.slides a{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+.slides a{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none}
 .slides a.on{opacity:1;pointer-events:auto}
 .slides img,.slides video{width:100%;height:100%;object-fit:cover;display:block}
 .dots{position:absolute;right:14px;bottom:12px;display:flex;gap:6px;z-index:2}
@@ -366,14 +366,16 @@ const nPh=p=>p.rooms.reduce((a,r)=>a+r.photos.length,0);
 const HERO=[{i:'gupta-crock-p6',p:'gupta',alt:'4BHK Residence dining and crockery wall'},{i:'keystone-conf-1',p:'keystone',alt:'Keystone office boardroom'},{i:'gupta-mbed-p2',p:'gupta',alt:'4BHK Residence master bedroom'},{i:'keystone-work-3',p:'keystone',alt:'Keystone office open workstations'}];
 (function(){
  const box=document.getElementById('slides'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
- box.innerHTML=HERO.map((h,k)=>`<a href="#${h.p}" aria-label="${esc(h.alt)}">${h.v?`<video muted playsinline preload="${k===0?'auto':'none'}" poster="img/${h.v}.jpg" src="img/${h.v}.mp4"></video>`:`<img src="img/${h.i}.jpg" alt="${esc(h.alt)}" ${k?'loading="lazy"':''}>`}</a>`).join('')+`<div class="dots">${HERO.map((h,k)=>`<button aria-label="Show slide ${k+1}"></button>`).join('')}</div>`;
+ box.innerHTML=HERO.map((h,k)=>`<a href="#${h.p}" aria-label="${esc(h.alt)}">${h.v?`<video muted playsinline preload="${k===0?'auto':'none'}" poster="img/${h.v}.jpg" src="img/${h.v}.mp4"></video>`:`<img src="img/${h.i}.jpg" alt="${esc(h.alt)}" >`}</a>`).join('')+`<div class="dots">${HERO.map((h,k)=>`<button aria-label="Show slide ${k+1}"></button>`).join('')}</div>`;
  const sl=[...box.querySelectorAll('a')],dots=[...box.querySelectorAll('.dots button')];let i=-1,t=null;
  const info=k=>{const p=PROJECTS.find(x=>x.id===HERO[k].p);document.getElementById('hName').textContent=p.name;document.getElementById('hType').textContent=`${p.type} ${p.kind.toLowerCase()}`;document.getElementById('nRooms').textContent=p.rooms.length;document.getElementById('nPhotos').textContent=nPh(p)};
  const go=k=>{clearTimeout(t);if(i>=0){const ov=sl[i].querySelector('video');if(ov)ov.pause()}i=(k+sl.length)%sl.length;sl.forEach((a,n)=>a.classList.toggle('on',n===i));dots.forEach((d,n)=>d.setAttribute('aria-current',n===i));info(i);
   const v=sl[i].querySelector('video');
-  if(v&&!rm){v.currentTime=0;v.play().then(()=>{v.onended=()=>go(i+1)}).catch(()=>{t=setTimeout(()=>go(i+1),5500)})}
-  else if(!rm)t=setTimeout(()=>go(i+1),5500)};
- dots.forEach((d,n)=>d.addEventListener('click',()=>go(n)));
+  if(v&&!rm){v.currentTime=0;v.play().then(()=>{v.onended=()=>go(i+1)}).catch(()=>{t=setTimeout(()=>go(i+1),3500)})}
+  else if(!rm)t=setTimeout(()=>go(i+1),3500)};
+ dots.forEach((d,n)=>d.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();go(n)}));
+ box.addEventListener('click',e=>{if(e.target.closest('.dots'))return;e.preventDefault();location.hash=HERO[i].p});
+ box.style.cursor='pointer';
  document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(t);const v=sl[i].querySelector('video');if(v)v.pause()}else go(i)});
  go(rm?1:0);
 })();
