@@ -148,7 +148,7 @@ footer .btn{background:#c9a27e;border-color:#c9a27e;color:#241c16;margin-top:16p
 <body>
 <nav>
   <a class="logo" href="#top"><img src="img/elveero-logo.png" alt="Elveero by Namoh"></a>
-  <div class="links"><a href="#residential">Residential</a><a href="#commercial">Commercial</a><a href="#kitchens">Kitchens</a><a href="#wardrobes">Wardrobes</a><a href="#process">Process</a><a href="#designers">For designers</a><a href="#factory">Factory</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#residential">Residential</a><a href="#commercial">Commercial</a><a href="#collections">Collections</a><a href="#process">Process</a><a href="#designers">For designers</a><a href="#factory">Factory</a><a href="#contact">Contact</a></div>
 </nav>
 
 <div id="home">
@@ -258,7 +258,7 @@ const PROJECTS=[
   {id: "bar", name: "Entertainment room and bar", items: ["TV wall unit", "Tall bar units with arched glass doors"], photos: [["bar-p1", "TV wall with arched bar units"], ["bar-p2", "Entertainment room, wide view"], ["bar-p3", "Entertainment room seating wall"], ["bar-1", "Arched glass bar unit"], ["bar-2", "Bar unit, detail"]]},
   {id: "living", name: "Living room", items: ["Wall panelling and display niches"], photos: [["living-p1", "Living room seating"], ["living-p2", "Panelled wall"], ["living-p3", "Living room, wide view"], ["living-p4", "Living room toward the windows"], ["living-p5", "Living room, side view"], ["living-p6", "Living room toward dining"], ["living-p7", "Living and dining"]]},
   {id: "crock", name: "Crockery and dining", items: ["Crockery unit with fluted glass doors", "Tall arched units", "Base storage with soft-close shutters"], photos: [["crock-p1", "Dining with crockery unit"], ["crock-p2", "Dining room"], ["crock-p3", "Crockery unit behind the table"], ["crock-p4", "Arched unit and open shelves"], ["crock-p5", "Dining, wide view"], ["crock-p6", "Dining and crockery wall"], ["crock-9", "Arched tall unit"], ["crock-2", "Crockery unit"], ["crock-4", "Base storage open"], ["crock-5", "Fluted glass doors"], ["crock-10", "Crockery door opening"], ["crock-7", "Fluted glass detail"], ["crock-8", "Crockery unit, detail"]]},
-  {id: "kitchen", name: "Kitchen", items: ["Handleless kitchen with groove profiles", "Aluminium-frame glass wall units", "Breakfast counter with grid panel", "Tall unit for fridge, oven and microwave"], photos: [["kitchen-p1", "L-shaped kitchen"], ["kitchen-p2", "Breakfast counter and kitchen"], ["kitchen-p3", "Breakfast counter and tall unit"], ["kitchen-p4", "Glass wall units and hob"], ["kitchen-p5", "Groove-handle drawers"], ["kitchen-p6", "Hob and roller shutter unit"], ["kitchen-6", "Glass wall units, close"]]},
+  {id: "kitchen",coll:['kitchens'], name: "Kitchen", items: ["Handleless kitchen with groove profiles", "Aluminium-frame glass wall units", "Breakfast counter with grid panel", "Tall unit for fridge, oven and microwave"], photos: [["kitchen-p1", "L-shaped kitchen"], ["kitchen-p2", "Breakfast counter and kitchen"], ["kitchen-p3", "Breakfast counter and tall unit"], ["kitchen-p4", "Glass wall units and hob"], ["kitchen-p5", "Groove-handle drawers"], ["kitchen-p6", "Hob and roller shutter unit"], ["kitchen-6", "Glass wall units, close"]]},
   {id: "pantry", name: "Pantry", items: ["Pantry base and wall units", "Tall glass unit"], photos: [["pantry-p1", "Pantry with sitting area"], ["pantry-p2", "Pantry units"], ["pantry-p3", "Pantry, side view"], ["pantry-p4", "Pantry base units"]]},
   {id:'acc',name:'Kitchen accessories',items:["Cutlery organiser drawers", "Pull-out pantry and corner unit", "Roller shutter appliance unit", "Wicker basket pull-outs"],photos:[["acc-1", "Kitchen accessories, view 1"], ["acc-2", "Kitchen accessories, view 2"], ["acc-4", "Kitchen accessories, view 3"], ["kitchen-10", "Kitchen accessories, view 4"], ["acc-3", "Kitchen accessories, view 5"], ["kitchen-5", "Kitchen accessories, view 6"], ["kitchen-4", "Kitchen accessories, view 7"], ["kitchen-11", "Kitchen accessories, view 8"]]},
   {id: "foyer", name: "Foyer and mandir", items: ["Arched foyer seat with nameplate", "Mandir console"], photos: [["foyer-p1", "Arched foyer seat"], ["foyer-p2", "Nameplate niche"], ["foyer-p3", "Foyer seat by the entrance"], ["foyer-p4", "Mandir console"]]},
@@ -268,29 +268,29 @@ const PROJECTS=[
  intro:'Workstations, overhead storage and a cabin desk for a consultancy office, in whitewashed oak and charcoal grey.',
  note:'This scope is written from the photos. Check and correct it before sharing.',
  rooms:[
-  {id:'workstations',name:'Workstations',items:['Long workstation desk with LED-lit back panel','Charcoal overhead cabinets','Side storage and tall unit'],photos:[['work-1','Workstation wall with overhead cabinets'],['work-2','Office workstations with tall storage unit']]},
-  {id:'cabin',name:'Cabin',items:['Cabin desk with perforated modesty panel'],photos:[['cabin-1','Cabin desk in whitewashed oak and charcoal']]}
+  {id:'workstations',coll:['workstations'],name:'Workstations',items:['Long workstation desk with LED-lit back panel','Charcoal overhead cabinets','Side storage and tall unit'],photos:[['work-1','Workstation wall with overhead cabinets'],['work-2','Office workstations with tall storage unit']]},
+  {id:'cabin',coll:['cabins'],name:'Cabin',items:['Cabin desk with perforated modesty panel'],photos:[['cabin-1','Cabin desk in whitewashed oak and charcoal']]}
  ]},
  {
  id:'keystone',name:'Keystone office',client:'Keystone, QS Unlimited',type:'Commercial',kind:'Office interior',
  intro:'Furniture and panelling across a full office floor: conference room, MD cabin, open workstations and reception.',
  note:'This scope is written from the photos. Check and correct it before sharing.',
  rooms:[
-  {id:'conference',name:'Conference room',items:['Modular conference table with cable boxes','Full-height wall panelling','Lit display shelving niche'],photos:[['conf-1','Conference room with wall panelling and display niche'],['conf-2','Conference table and panelled back wall']]},
-  {id:'cabin',name:'MD cabin',items:['Full-height storage wall with flush shutters','Open display shelves with LED profiles','Low drawer unit under the shelves'],photos:[['cabin-1','MD cabin with storage wall and lit shelves'],['cabin-2','MD cabin storage wall, straight view']]},
-  {id:'workstations',name:'Open workstations',items:['Linear workstations with desk screens','Planter units with storage, used as partitions','Wire management along every desk run'],photos:[['work-1','Rows of workstations by the window'],['work-2','Workstations with planter partitions'],['work-3','Workstation runs across the floor']]},
+  {id:'conference',coll:['conference'],name:'Conference room',items:['Modular conference table with cable boxes','Full-height wall panelling','Lit display shelving niche'],photos:[['conf-1','Conference room with wall panelling and display niche'],['conf-2','Conference table and panelled back wall']]},
+  {id:'cabin',coll:['cabins'],name:'MD cabin',items:['Full-height storage wall with flush shutters','Open display shelves with LED profiles','Low drawer unit under the shelves'],photos:[['cabin-1','MD cabin with storage wall and lit shelves'],['cabin-2','MD cabin storage wall, straight view']]},
+  {id:'workstations',coll:['workstations'],name:'Open workstations',items:['Linear workstations with desk screens','Planter units with storage, used as partitions','Wire management along every desk run'],photos:[['work-1','Rows of workstations by the window'],['work-2','Workstations with planter partitions'],['work-3','Workstation runs across the floor']]},
   {id:'reception',name:'Reception',items:['Reception desk in woodgrain with lit base','Fluted wall panelling','Entry lounge wall'],photos:[['recep-2','Entry lounge with Keystone logo wall'],['recep-1','Reception desk with lit base and fluted panels']]}
  ]},
  {id:'vj',name:'VJ Indilife, Wakad',client:'VJ Indilife',type:'Commercial',kind:'Office and clubhouse',tall:true,
  intro:'Woodgrain furniture with black steel frames across a full building in Wakad: offices, workstations, a games room, a treatment room and a lounge with bar.',
  note:'This scope is written from the photos. Check and correct it before sharing.',
  rooms:[
-  {id:'conference',name:'Conference room',items:['Conference table with black steel trapezium legs','Woodgrain top with matched edge band'],photos:[['conf-1','Conference table with TV wall behind'],['conf-2','Conference table from the glass side'],['conf-3','Close-up of table top edge and steel leg']]},
+  {id:'conference',coll:['conference'],name:'Conference room',items:['Conference table with black steel trapezium legs','Woodgrain top with matched edge band'],photos:[['conf-1','Conference table with TV wall behind'],['conf-2','Conference table from the glass side'],['conf-3','Close-up of table top edge and steel leg']]},
   {id:'discussion',name:'Discussion cabins',items:['Round meeting tables, 4 seats each','Woodgrain tops on black steel bases'],photos:[['disc-1','Round discussion table with four chairs'],['disc-2','Discussion cabin with glass partition'],['disc-3','Close-up of round table top']]},
   {id:'reception',name:'Reception desk',items:['Woodgrain reception desk with charcoal front panel','Raised counter with work surface behind'],photos:[['recep-1','Reception desk from the front corner'],['recep-2','Reception desk from the staff side'],['recep-3','Detail of desk edge and inner shelf']]},
   {id:'storage',name:'Storage',items:['Low storage unit with open boxes and shutters','Black edge frame to match the tables'],photos:[['store-1','Storage unit with shutters open']]},
-  {id:'cabin',name:'Cabin desk',items:['Desk with black steel loop legs','Modesty panel under the top'],photos:[['cabin-1','Cabin desk with TV wall'],['cabin-2','Cabin desk from the side'],['cabin-3','Close-up of desk top and steel leg']]},
-  {id:'workstations',name:'Workstations',items:['Row of cubicle workstations with partitions','Cable grommets and power points at each desk'],photos:[['work-1','Row of cubicle workstations'],['work-2','Workstation partition with power point'],['work-3','Cable grommet in desk top']]},
+  {id:'cabin',coll:['cabins'],name:'Cabin desk',items:['Desk with black steel loop legs','Modesty panel under the top'],photos:[['cabin-1','Cabin desk with TV wall'],['cabin-2','Cabin desk from the side'],['cabin-3','Close-up of desk top and steel leg']]},
+  {id:'workstations',coll:['workstations'],name:'Workstations',items:['Row of cubicle workstations with partitions','Cable grommets and power points at each desk'],photos:[['work-1','Row of cubicle workstations'],['work-2','Workstation partition with power point'],['work-3','Cable grommet in desk top']]},
   {id:'games',name:'Games room',items:['Round tables on black steel bases','Steel-frame shelf units with closed storage'],photos:[['games-1','Round table by the window in the games room'],['games-2','Steel-frame shelf unit with cabinet'],['games-3','Games room overview']]},
   {id:'reception2',name:'Reception, brick wall room',items:['Reception counter with charcoal front panel','Tall storage unit with open shelves and drawers','Handle-less shutters with groove profile'],photos:[['brick-1','Reception desk with tall storage behind'],['brick-2','Reception counter from the front corner'],['brick-3','Tall storage unit with open shelves'],['brick-4','Groove handle detail on shutters']]},
   {id:'treatment',name:'Treatment room',items:['Treatment bed with storage base','Full-height wall unit with open shelves'],photos:[['treat-1','Treatment bed unit in woodgrain'],['treat-2','Wall storage unit with open shelves']]},
@@ -300,10 +300,10 @@ const PROJECTS=[
  intro:'Furniture for a chartered accountants office: linear workstations, a cabin, a meeting room and display shelving.',
  note:'This scope is written from the photos. Check and correct it before sharing.',
  rooms:[
-  {id:'workstations',name:'Workstations',items:['Linear workstations with screens and wire trays','Pedestal drawer units'],photos:[['work-1','Linear workstations by the window'],['work-2','Workstation rows with screens'],['work-3','Workstations along the feature wall'],['work-v','Workstations video','video']]},
+  {id:'workstations',coll:['workstations'],name:'Workstations',items:['Linear workstations with screens and wire trays','Pedestal drawer units'],photos:[['work-1','Linear workstations by the window'],['work-2','Workstation rows with screens'],['work-3','Workstations along the feature wall'],['work-v','Workstations video','video']]},
   {id:'walk',name:'Walkthrough',items:['Short video walk through the office'],photos:[['walk','Office walkthrough video','video']]},
-  {id:'cabin',name:'Cabin',items:['Cabin desk with side storage'],photos:[['cabin','Cabin desk with storage']]},
-  {id:'meeting',name:'Meeting room',items:['Meeting table with cable boxes'],photos:[['meet-1','Meeting table with TV wall'],['meet-2','Meeting table from the door'],['meet-v','Meeting room video','video']]},
+  {id:'cabin',coll:['cabins'],name:'Cabin',items:['Cabin desk with side storage'],photos:[['cabin','Cabin desk with storage']]},
+  {id:'meeting',coll:['conference'],name:'Meeting room',items:['Meeting table with cable boxes'],photos:[['meet-1','Meeting table with TV wall'],['meet-2','Meeting table from the door'],['meet-v','Meeting room video','video']]},
   {id:'shelf',name:'Display shelving',items:['Dark woodgrain open shelf unit'],photos:[['shelf','Display shelf unit']]}
  ]},
  {id:'js',name:'JumpStart School',client:'Pune',type:'Commercial',kind:'Preschool interior',tall:true,
@@ -349,10 +349,7 @@ const COLL=[
   ['kitchen-white-1','White high-gloss overhead units with glass-front cabinets'],
   ['kitchen-cream-1','Cream kitchenette with smoked glass wall cabinets'],
   ['kitchen-cream-2','Cream base units with drawer stack and knob handles'],
-  ['@gupta','kitchen-1','Handleless kitchen with glass wall units'],
   ['@gupta','kitchen-4','Corner unit with pull-out baskets'],
-  ['@gupta','kitchen-6','Aluminium-frame glass wall units'],
-  ['@gupta','kitchen-8','Glass wall units and lit counter screen'],
   ['@gupta','kitchen-11','Wicker basket pull-outs in a tall unit']]},
  {id:'wardrobes',name:'Wardrobes',intro:'Hinged and sliding wardrobes with lofts and fitted interiors, made in our factory.',items:[
   ['wardrobe-sage-1','Sage wardrobe in PU finish with framed shutters and loft'],
@@ -361,15 +358,20 @@ const COLL=[
   ['wardrobe-white-1','5-door handleless wardrobe in white matte'],
   ['@gupta','study-5','Sliding wardrobe with full-height handles'],
   ['@gupta','study-4','Wardrobe interior with drawers and shelves'],
-  ['@gupta','gbed-3','Guest bedroom sliding wardrobe']]}];
-const cItems=c=>c.items.map(x=>x[0][0]==='@'?{src:`img/${x[0].slice(1)}-${x[1]}.jpg`,sm:`img/${x[0].slice(1)}-${x[1]}-s.jpg`,alt:x[2],room:x[2],from:(PROJECTS.find(p=>p.id===x[0].slice(1))||{}).name}:{src:`img/col-${x[0]}.jpg`,sm:`img/col-${x[0]}-s.jpg`,alt:x[1],room:x[1]});
+  ['@gupta','gbed-3','Guest bedroom sliding wardrobe']]},
+ {id:'workstations',name:'Workstations',intro:'Linear and cluster workstations with screens, wire management and pedestal storage, made in our factory.',items:[]},
+ {id:'conference',name:'Conference tables',intro:'Conference and meeting tables with cable boxes and matching storage, made in our factory.',items:[]},
+ {id:'cabins',name:'Director and cabin desks',intro:'Director desks and cabin furniture with side storage, made in our factory.',items:[]}];
+const cItems=c=>{const out=c.items.map(x=>x[0][0]==='@'?{src:`img/${x[0].slice(1)}-${x[1]}.jpg`,sm:`img/${x[0].slice(1)}-${x[1]}-s.jpg`,alt:x[2],room:x[2],from:(PROJECTS.find(p=>p.id===x[0].slice(1))||{}).name}:{src:`img/col-${x[0]}.jpg`,sm:`img/col-${x[0]}-s.jpg`,alt:x[1],room:x[1]});
+ PROJECTS.forEach(p=>p.rooms.forEach(r=>{if((r.coll||[]).includes(c.id))r.photos.forEach(x=>{if(x[2]!=='video'&&!out.some(o=>o.src===img(p.id,x[0])))out.push({src:img(p.id,x[0]),sm:img(p.id,x[0],1),alt:x[1],room:x[1],from:p.name})})}));
+ return out};
 let CUR=[];
 document.getElementById('cgrid').innerHTML=COLL.map(c=>{const it=cItems(c);return `<a class="card" href="#${c.id}"><img src="${it[0].sm}" alt="${esc(c.name)}" loading="lazy"><div class="cb"><div class="meta"><span class="tag k">Collection</span></div><h3>${esc(c.name)}</h3><p>${it.length} photos</p></div></a>`}).join('');
 function renderColl(c){
  CUR=cItems(c);
  pv.innerHTML=`<div class="wrap"><a class="back" href="#collections">&larr; All collections</a>
  <div class="ph"><div class="meta"><span class="tag k">Collection</span></div><h2>${esc(c.name)}</h2><p>${esc(c.intro)}</p></div>
- <div class="jump">${COLL.map(x=>`<button aria-pressed="${x.id===c.id}" data-c="${x.id}">${esc(x.name)} (${x.items.length})</button>`).join('')}</div>
+ <div class="jump">${COLL.map(x=>`<button aria-pressed="${x.id===c.id}" data-c="${x.id}">${esc(x.name)} (${cItems(x).length})</button>`).join('')}</div>
  <div class="cg" id="cg">${CUR.map((x,i)=>`<figure><button data-ci="${i}" aria-label="Open photo: ${esc(x.alt)}"><img src="${x.sm}" alt="${esc(x.alt)}" loading="lazy"></button><figcaption>${esc(x.alt)}${x.from?`<span>From ${esc(x.from)}</span>`:''}</figcaption></figure>`).join('')}</div>
  <div class="share"><a class="btn" href="https://wa.me/917972002000?text=${encodeURIComponent(`Hi, I saw your ${c.name.toLowerCase()} on the Elveero portfolio and would like a quote.`)}">Ask for a quote</a><a class="btn o" href="https://wa.me/?text=${encodeURIComponent(`Elveero ${c.name.toLowerCase()}: ${base()}#${c.id}`)}">Share on WhatsApp</a></div></div>`;
  pv.querySelectorAll('.jump button').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.c}));
