@@ -72,6 +72,7 @@ nav .links a:hover{color:var(--acc)}
 .chips small{font-weight:500;opacity:.7;margin-left:4px}
 .chips button,.jump button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge);background:transparent;color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer}
 .chips button[aria-pressed=true],.jump button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.more{display:flex;justify-content:center;margin-top:28px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px}
 .card{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);transition:transform .2s,box-shadow .2s}
 .card[hidden]{display:none}
@@ -131,6 +132,7 @@ nav .links a:hover{color:var(--acc)}
 .cg figcaption{font-size:14px;line-height:1.45;margin-top:8px}
 .cg figcaption span{display:block;font-size:13px;color:var(--mute)}
 @media(max-width:600px){.cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cg figcaption{font-size:13px}}
+@media(max-width:600px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pgrid img{aspect-ratio:1}.pgrid .cb{padding:10px}.pgrid .meta{display:none}.pgrid h3{font-size:17px;margin:2px 0}.pgrid p{font-size:12.5px}}
 @media(max-width:600px){#cgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#cgrid img{aspect-ratio:1}#cgrid .cb{padding:10px}#cgrid .meta{display:none}#cgrid h3{font-size:18px;margin:2px 0}#cgrid p{font-size:13px}}
 footer{background:light-dark(#2b2019,#0f0b08);color:#f2ebe1}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:24px}
@@ -158,7 +160,7 @@ footer .btn{background:#c9a27e;border-color:#c9a27e;color:#241c16;margin-top:16p
 <body>
 <nav>
   <a class="logo" href="#top"><img src="img/elveero-logo.png" alt="Elveero by Namoh"></a>
-  <div class="links"><a href="#residential">Residential</a><a href="#commercial">Commercial</a><a href="#collections">Collections</a><a href="#process">Process</a><a href="#designers">For designers</a><a href="#factory">Factory</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#projects">Projects</a><a href="#collections">Collections</a><a href="#process">Process</a><a href="#designers">For designers</a><a href="#factory">Factory</a><a href="#contact">Contact</a></div>
 </nav>
 
 <div id="home">
@@ -184,8 +186,9 @@ footer .btn{background:#c9a27e;border-color:#c9a27e;color:#241c16;margin-top:16p
 </header>
 
 <section class="band" id="work"><div class="wrap">
-  <div class="whead"><h2>Projects</h2><div class="chips" id="chips"></div></div>
-  <div class="grid" id="grid"></div>
+  <div class="whead"><div><h2>Featured projects</h2><p class="csub">A few of our recent sites.</p></div></div>
+  <div class="grid pgrid" id="grid"></div>
+  <div class="more"><a class="btn" id="allBtn" href="#projects">See all projects</a></div>
 </div></section>
 
 <section class="band" id="collections" style="border-top:1px solid var(--line)"><div class="wrap">
@@ -252,7 +255,7 @@ footer .btn{background:#c9a27e;border-color:#c9a27e;color:#241c16;margin-top:16p
 <script>
 {
 const PROJECTS=[
- {id:'gupta',name:'4BHK Residence',client:'Private home',type:'Residential',kind:'Full home interior',tall:true,
+ {id:'gupta',group:'Homes',name:'4BHK Residence',client:'Private home',type:'Residential',kind:'Full home interior',tall:true,
  intro:'Furniture for a full home: three bedrooms, a kids room, living and dining, kitchen and pantry, an entertainment room, foyer and mandir, all made in our factory.',
  note:'This scope is written from the photos. Check and correct it before sharing.',
  rooms:[
@@ -274,21 +277,21 @@ const PROJECTS=[
   {id: "foyer", name: "Foyer and mandir", items: ["Arched foyer seat with nameplate", "Mandir console"], photos: [["foyer-p1", "Arched foyer seat"], ["foyer-p2", "Nameplate niche"], ["foyer-p3", "Foyer seat by the entrance"], ["foyer-p4", "Mandir console"]]},
   {id:'hardware',name:'Hardware in action',items:['Soft-close drawers and shutters','Lift-up, flip-down and roller shutters','Pull-out pantry and cutlery organisers'],photos:[["hw-1", "Flip-down TV compartment", "video"], ["hw-2", "Soft-close drawers in the TV cabinet", "video"], ["hw-3", "Soft-close shutter on the crockery unit", "video"], ["hw-4", "Soft-close drawer on the crockery unit", "video"], ["hw-5", "Cutlery drawer closing softly", "video"], ["hw-6", "Soft-close drawer in the kids desk", "video"], ["hw-8", "Roller shutter appliance unit", "video"], ["hw-9", "Pull-out pantry", "video"], ["hw-10", "Lift-up glass shutter", "video"], ["hw-11", "Fluted glass crockery door", "video"], ["hw-12", "Lift-up kids wall cabinet", "video"]]}
  ]},
-{id:'nrp',name:'NRP Consultants office',client:'NRP Consultants',type:'Commercial',kind:'Office furniture',
+{id:'nrp',group:'Offices',name:'NRP Consultants office',client:'NRP Consultants',type:'Commercial',kind:'Office furniture',
  intro:'Workstations, overhead storage and a cabin desk for a consultancy office, in whitewashed oak and charcoal grey.',
  note:'This scope is written from the photos. Check and correct it before sharing.',
  rooms:[
   {id:'workstations',coll:['workstations'],name:'Workstations',items:['Long workstation desk with LED-lit back panel','Charcoal overhead cabinets','Side storage and tall unit'],photos:[['work-3','Workstation wall with overhead cabinets and lit back panel'],['work-4','Workstation wall, side view'],['work-5','Main workspace with tall unit'],['work-1','Workstation wall with overhead cabinets'],['work-2','Office workstations with tall storage unit']]},
   {id:'cabin',coll:['cabins'],name:'Cabin',items:['Cabin desk with perforated modesty panel'],photos:[['cabin-2','Cabin desk with perforated modesty panel'],['cabin-3','Cabin desk, side view'],['cabin-1','Cabin desk in whitewashed oak and charcoal']]}
  ]},
-{id:'bora',name:'Bora Mobility LLP office',client:'Bora Mobility LLP',type:'Commercial',kind:'Office furniture',
+{id:'bora',group:'Offices',name:'Bora Mobility LLP office',client:'Bora Mobility LLP',type:'Commercial',kind:'Office furniture',
  intro:'Bench workstations and storage units with planter tops for an open-plan office, in charcoal grey with white frames.',
  note:'This scope is written from the photos. Check and correct it before sharing.',
  rooms:[
   {id:'workstations',coll:['workstations'],name:'Workstations',items:['3-seater bench workstations on white metal frames','Wire trays and cable cut-outs','Back panels with planter boxes'],photos:[['work-1','Open office with bench workstations'],['work-2','3-seater workstation by the mural wall'],['work-3','Workstation with planter back, front view'],['work-4','Workstation with planter back, angled view']]},
   {id:'storage',name:'Storage units',items:['Low storage units with planter tops','6-shutter storage with recessed handles'],photos:[['store-1','Storage unit with planter top'],['store-2','6-shutter storage unit with planters'],['store-3','Storage unit by the windows']]}
  ]},
-{id:'mahaveer',name:'Mahaveer Electronics office',client:'Mahaveer Electronics',type:'Commercial',kind:'Office furniture',
+{id:'mahaveer',group:'Offices',name:'Mahaveer Electronics office',client:'Mahaveer Electronics',type:'Commercial',kind:'Office furniture',
  intro:'Conference room, workstations, an executive cabin and L-shaped planter storage, in walnut wood and white.',
  note:'This scope is written from the photos. Check and correct it before sharing.',
  rooms:[
@@ -298,7 +301,7 @@ const PROJECTS=[
   {id:'storage',name:'Planter storage',items:['L-shaped storage partition with planter top'],photos:[['store-1','L-shaped white and walnut planter storage']]}
  ]},
  {
- id:'keystone',name:'Keystone office',client:'Keystone, QS Unlimited',type:'Commercial',kind:'Office interior',
+ id:'keystone',group:'Offices',name:'Keystone office',client:'Keystone, QS Unlimited',type:'Commercial',kind:'Office interior',
  intro:'Furniture and panelling across a full office floor: conference room, MD cabin, open workstations and reception.',
  note:'This scope is written from the photos. Check and correct it before sharing.',
  rooms:[
@@ -307,7 +310,7 @@ const PROJECTS=[
   {id:'workstations',coll:['workstations'],name:'Open workstations',items:['Linear workstations with desk screens','Planter units with storage, used as partitions','Wire management along every desk run'],photos:[['work-1','Rows of workstations by the window'],['work-2','Workstations with planter partitions'],['work-3','Workstation runs across the floor']]},
   {id:'reception',name:'Reception',items:['Reception desk in woodgrain with lit base','Fluted wall panelling','Entry lounge wall'],photos:[['recep-2','Entry lounge with Keystone logo wall'],['recep-1','Reception desk with lit base and fluted panels']]}
  ]},
- {id:'vj',name:'VJ Indilife, Wakad',client:'VJ Indilife',type:'Commercial',kind:'Office and clubhouse',tall:true,
+ {id:'vj',group:'Offices',name:'VJ Indilife, Wakad',client:'VJ Indilife',type:'Commercial',kind:'Office and clubhouse',tall:true,
  intro:'Woodgrain furniture with black steel frames across a full building in Wakad: offices, workstations, a games room, a treatment room and a lounge with bar.',
  note:'This scope is written from the photos. Check and correct it before sharing.',
  rooms:[
@@ -322,7 +325,7 @@ const PROJECTS=[
   {id:'treatment',name:'Treatment room',items:['Treatment bed with storage base','Full-height wall unit with open shelves'],photos:[['treat-1','Treatment bed unit in woodgrain'],['treat-2','Wall storage unit with open shelves']]},
   {id:'lounge',name:'Lounge and bar',items:['Round coffee tables on black steel bases','Bar counter in woodgrain'],photos:[['lounge-1','Lounge with coffee tables'],['lounge-2','Round coffee table close-up'],['lounge-3','Bar counter with stools']]}
  ]},
- {id:'krpr',name:'KRPR & Associates office',client:'KRPR & Associates',type:'Commercial',kind:'Office furniture',
+ {id:'krpr',group:'Offices',name:'KRPR & Associates office',client:'KRPR & Associates',type:'Commercial',kind:'Office furniture',
  intro:'Furniture for a chartered accountants office: linear workstations, a cabin, a meeting room and display shelving.',
  note:'This scope is written from the photos. Check and correct it before sharing.',
  rooms:[
@@ -332,7 +335,7 @@ const PROJECTS=[
   {id:'meeting',coll:['conference'],name:'Meeting room',items:['Meeting table with cable boxes'],photos:[['meet-1','Meeting table with TV wall'],['meet-2','Meeting table from the door'],['meet-v','Meeting room video','video']]},
   {id:'shelf',name:'Display shelving',items:['Dark woodgrain open shelf unit'],photos:[['shelf','Display shelf unit']]}
  ]},
- {id:'js',name:'JumpStart School',client:'Pune',type:'Commercial',kind:'Preschool interior',tall:true,
+ {id:'js',group:'Schools',name:'JumpStart School',client:'Pune',type:'Commercial',kind:'Preschool interior',tall:true,
  intro:'Furniture for a preschool: an arched toy shelf, storage walls, an alphabet block railing and fittings for the play area and classrooms.',
  note:'This scope is written from the photos. Check and correct it before sharing.',
  rooms:[
@@ -354,14 +357,23 @@ const nPh=p=>p.rooms.reduce((a,r)=>a+r.photos.length,0);
 document.getElementById('nRooms').textContent=PROJECTS[0].rooms.length;
 document.getElementById('nPhotos').textContent=nPh(PROJECTS[0]);
 
+const FEATURED=['gupta','keystone','vj','mahaveer','bora','krpr'];
+const card=p=>`<a class="card" href="#${p.id}" data-g="${esc(p.group)}"><img src="${img(p.id,p.rooms[0].photos[0][0],1)}" alt="${esc(p.name)}" loading="lazy"><div class="cb"><div class="meta"><span class="tag k">${esc(p.type)}</span><span class="tag">${esc(p.kind)}</span></div><h3>${esc(p.name)}</h3><p>${p.rooms.length} spaces, ${nPh(p)-nVid(p)} photos${nVid(p)?`, ${nVid(p)} video${nVid(p)>1?'s':''}`:''}</p></div></a>`;
 const grid=document.getElementById('grid');
-grid.innerHTML=PROJECTS.map(p=>`<a class="card" href="#${p.id}" data-type="${esc(p.type)}"><img src="${img(p.id,p.rooms[0].photos[0][0],1)}" alt="${esc(p.name)}" loading="lazy"><div class="cb"><div class="meta"><span class="tag k">${esc(p.type)}</span><span class="tag">${esc(p.kind)}</span></div><h3>${esc(p.name)}</h3><p>${p.rooms.length} spaces, ${nPh(p)-nVid(p)} photos${nVid(p)?`, ${nVid(p)} video${nVid(p)>1?'s':''}`:''}</p></div></a>`).join('');
-const TYPES=['Residential','Commercial'];
-const chips=document.getElementById('chips');
-const count=t=>PROJECTS.filter(p=>t==='All'||p.type===t).length;
-chips.innerHTML=['All',...TYPES].filter(t=>count(t)).map(t=>`<button data-t="${t}" aria-pressed="${t==='All'}">${t}<small>${count(t)}</small></button>`).join('');
-const setFilter=t=>{chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===t));grid.querySelectorAll('.card').forEach(c=>c.hidden=!(t==='All'||c.dataset.type===t))};
-chips.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.t;if(t==='All'){setFilter('All');history.replaceState(null,'','#work')}else location.hash=t.toLowerCase()}));
+grid.innerHTML=FEATURED.map(id=>PROJECTS.find(p=>p.id===id)).filter(Boolean).map(card).join('');
+document.getElementById('allBtn').textContent=`See all ${PROJECTS.length} projects`;
+const GROUPS=['Homes','Offices','Schools','Restaurants'];
+const FILT={all:['All projects',p=>1],residential:['Homes',p=>p.type==='Residential'],commercial:['Commercial projects',p=>p.type==='Commercial']};
+GROUPS.forEach(g=>FILT[g.toLowerCase()]=[g,p=>p.group===g]);
+function renderAll(key){
+ const f=FILT[key]||FILT.all,chip=key==='residential'?'homes':key;
+ const list=PROJECTS.filter(f[1]);
+ pv.innerHTML=`<div class="wrap"><a class="back" href="#work">&larr; Home</a>
+ <div class="ph"><h2>${esc(f[0])}</h2><p>${list.length} project${list.length>1?'s':''}. Tap a project to see every room.</p></div>
+ <div class="chips">${['all',...GROUPS.map(g=>g.toLowerCase())].filter(k=>PROJECTS.some(FILT[k][1])).map(k=>`<button data-k="${k}" aria-pressed="${k===chip}">${k==='all'?'All':esc(FILT[k][0])}<small>${PROJECTS.filter(FILT[k][1]).length}</small></button>`).join('')}</div>
+ <div class="grid pgrid" style="margin-top:20px">${list.map(card).join('')}</div></div>`;
+ pv.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.k==='all'?'projects':b.dataset.k}));
+}
 
 const COLL=[
  {id:'kitchens',cover:'gupta-kitchen-p1',name:'Kitchens',intro:'L-shaped, U-shaped and straight kitchens, from high gloss to handleless, made in our factory.',items:[
@@ -405,7 +417,7 @@ function renderColl(c){
 const home=document.getElementById('home'),pv=document.getElementById('pview');
 function renderProject(p){
  const all=photos(p);
- pv.innerHTML=`<div class="wrap"><a class="back" href="#work">&larr; All projects</a>
+ pv.innerHTML=`<div class="wrap"><a class="back" href="#projects">&larr; All projects</a>
  <div class="ph"><div class="meta"><span class="tag k">${esc(p.type)}</span><span class="tag">${esc(p.kind)}</span><span class="tag">${esc(p.client)}</span></div><h2>${esc(p.name)}</h2><p>${esc(p.intro)}</p>
  <p class="note">${p.note?esc(p.note):''}</p></div>
  <div class="jump">${['All',...p.rooms.map(r=>r.name)].map((n,i)=>`<button aria-pressed="${i===0}" data-r="${i?esc(p.rooms[i-1].id):''}">${esc(n)}${i?'':` (${all.length})`}</button>`).join('')}</div>
@@ -423,7 +435,8 @@ function route(){
  const id=location.hash.slice(1),p=PROJECTS.find(x=>x.id===id);
  if(p){renderProject(p);home.hidden=true;pv.hidden=false;scrollTo(0,0);return}
  const cc=COLL.find(c=>c.id===id);if(cc){renderColl(cc);home.hidden=true;pv.hidden=false;scrollTo(0,0);return}
- pv.hidden=true;home.hidden=false;const ft=TYPES.find(t=>t.toLowerCase()===id);if(ft){setFilter(count(ft)?ft:'All');document.getElementById('work').scrollIntoView();return}const el=id&&document.getElementById(id);if(el)el.scrollIntoView();
+ if(id==='projects'||FILT[id]){renderAll(id==='projects'?'all':id);home.hidden=true;pv.hidden=false;scrollTo(0,0);return}
+ pv.hidden=true;home.hidden=false;const el=id&&document.getElementById(id);if(el)el.scrollIntoView();
 }
 addEventListener('hashchange',route);
 
